@@ -24,6 +24,19 @@ type HojasRuta<T, Prefijo extends string = ''> = {
 }[keyof T & string];
 
 const textosEs = {
+  partida: {
+    clasico: 'Versión 2D',
+    demo: 'Probar demo',
+    espera: 'Preparando la estación…',
+    error: 'No se pudo abrir la estación. Vuelve a intentarlo.',
+    teclas: 'Usa las flechas o WASD para caminar. Toca una misión para buscar la ruta. Pulsa E junto a una estación para usarla y P para pausar.',
+    tiempo: 'Tiempo restante',
+    usar: 'Usar · {nombre}',
+    hecho: 'Misión completada',
+    version: 'Simulador 3D',
+    titulo: 'Entrenador Lunar',
+    junior: 'Junior',
+  },
   mapa3d: {
     base: 'Base lunar',
     explorar: 'Exploración 3D',
@@ -541,6 +554,19 @@ const textosEs = {
 } as const;
 
 const textosEn: EstructuraTextos<typeof textosEs> = {
+  partida: {
+    clasico: '2D version',
+    demo: 'Try demo',
+    espera: 'Preparing station…',
+    error: 'Could not open the station. Try again.',
+    teclas: 'Use the arrow keys or WASD to move. Tap a mission to find a route. Press E near a station to use it and P to pause.',
+    tiempo: 'Time remaining',
+    usar: 'Use · {nombre}',
+    hecho: 'Mission completed',
+    version: '3D simulator',
+    titulo: 'Junior Lunar',
+    junior: 'Trainer',
+  },
   mapa3d: {
     base: 'Lunar base',
     explorar: '3D exploration',

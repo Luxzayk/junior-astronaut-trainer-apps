@@ -12,6 +12,7 @@ import { crearBucle } from '../platform/frame';
 import { isPerfEnabled } from '../platform/flags';
 import { entradaMapa } from '../platform/input3d';
 import { estaciones, Navegacion } from '../platform/navigation';
+import { crearPartida } from '../ui/game3d';
 import { getAjustes } from '../platform/settings';
 import { construirBase } from './base';
 import { colocarCamara, mundo, tocarSuelo, vista } from './camera';
@@ -49,6 +50,9 @@ function iniciar(root: HTMLElement) {
   sol.position.set(-6, 10, 4);
   const astronauta = crearAstronauta();
   const nav = new Navegacion();
+  const explorar = new URLSearchParams(location.search).get('explore') === '1';
+  root.classList.toggle('con-partida', !explorar);
+  let partida: ReturnType<typeof crearPartida> | undefined;
   const verde = new MeshBasicMaterial({ color: COLORES.ok });
   const puntos = new InstancedMesh(new CircleGeometry(0.074, 10).rotateX(-Math.PI / 2), verde, MAP_COLS * MAP_ROWS);
   puntos.frustumCulled = false;
@@ -66,7 +70,7 @@ function iniciar(root: HTMLElement) {
     panel = crearPanel(root, nav, cambiarZoom, traducir);
     canvas.setAttribute('aria-label', t('mapa3d.mapa'));
     panel.aviso.hidden = !perdido;
-    panel.contenedor.querySelector<HTMLButtonElement>('.idioma')!.focus();
+    if (explorar) panel.contenedor.querySelector<HTMLButtonElement>('.idioma')!.focus();
     encuadrar();
   }
   function cambiarZoom(paso: number) {
@@ -103,8 +107,17 @@ function iniciar(root: HTMLElement) {
   }
 
   function redimensionar() {
-    ancho = Math.max(1, root.clientWidth);
-    alto = Math.max(1, root.clientHeight);
+    const inicio = root.classList.contains('inicio');
+    const compacto = root.clientWidth < 760 || root.clientHeight < 560;
+    const margen = explorar || inicio ? 0 : compacto ? 52 : 76;
+    const lateral = inicio && root.clientWidth >= 760 ? Math.floor(root.clientWidth * 0.34) : 0;
+    const y = margen;
+    root.style.setProperty('--mapa-y', y + 'px');
+    canvas.style.top = y + 'px';
+    canvas.style.left = lateral + 'px';
+    ancho = Math.max(1, root.clientWidth - lateral);
+    alto = Math.max(1, inicio && root.clientWidth < 760 && root.clientHeight > root.clientWidth
+      ? Math.floor(root.clientHeight * 0.39) : root.clientHeight - margen - (explorar || inicio ? 0 : 34));
     render.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     render.setSize(ancho, alto);
     encuadrar();
@@ -112,15 +125,22 @@ function iniciar(root: HTMLElement) {
   const entrada = entradaMapa(canvas, signal, (u, v) => {
     const destino = tocarSuelo(camara, u, v);
     if (destino) nav.ir(destino);
-  }, () => { nav.ruta = []; });
+  }, () => { if (!partida) nav.ruta = []; }, () => !partida || partida.puedeMover());
 
   let inicio = performance.now(), cuadros = 0;
   const matriz = new Matrix4();
   let ultimaRuta = nav.ruta, longitud = -1;
   function dibujar(dt: number) {
+    const activo = !partida || partida.puedeMover();
+    if (!activo) entrada.limpiar();
     const [x, y] = entrada.leer();
     // En formato vertical el eje X de la cuadrícula apunta hacia abajo.
-    const { dx, dy } = vertical ? nav.avanzar(dt, y, -x) : nav.avanzar(dt, x, y);
+    const { dx, dy } = !activo ? { dx: 0, dy: 0 } :
+      vertical ? nav.avanzar(dt, y, -x) : nav.avanzar(dt, x, y);
+    partida?.actualizar(dt);
+    const bloquear = !!partida && !partida.puedeMover();
+    if (panel.contenedor.inert !== bloquear) panel.contenedor.inert = bloquear;
+    if (canvas.inert !== bloquear) canvas.inert = bloquear;
     if (dx || dy) {
       astronauta.traje.rotation.y = Math.atan2(dx, dy);
       if (nivel > 0) encuadrar();
@@ -166,11 +186,13 @@ function iniciar(root: HTMLElement) {
       inicio = performance.now();
       cuadros = 0;
       redimensionar();
+      partida?.reanudar();
       bucle.iniciar();
     }
   }
   function suspender() {
     entrada.limpiar();
+    partida?.suspender();
     bucle.detener();
   }
   document.addEventListener('visibilitychange', () => document.hidden ? suspender() : reanudar(), { signal });
@@ -185,6 +207,16 @@ function iniciar(root: HTMLElement) {
     panel.aviso.hidden = true;
     reanudar();
   }, { signal });
+  if (!explorar) {
+    partida = crearPartida(root, nav, signal, () => {
+      entrada.limpiar();
+      nav.posicion = new Navegacion().posicion;
+      nav.ruta = [];
+      astronauta.traje.rotation.y = 0.35;
+      nivel = 0;
+      redimensionar();
+    }, traducir);
+  }
   const observador = new ResizeObserver(redimensionar);
   observador.observe(root);
   function destruir() {
@@ -194,7 +226,7 @@ function iniciar(root: HTMLElement) {
     liberar(escena);
     render.dispose();
     root.replaceChildren();
-    root.classList.remove('mapa3d');
+    root.classList.remove('mapa3d', 'inicio', 'con-partida', 'cercano', 'tareas-abiertas');
   }
   window.addEventListener('pagehide', e => e.persisted ? suspender() : destruir(), { signal });
   window.addEventListener('pageshow', reanudar, { signal });

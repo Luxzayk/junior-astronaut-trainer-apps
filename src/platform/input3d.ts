@@ -6,13 +6,13 @@ const direcciones = new Map([
 ]);
 
 export function entradaMapa(canvas: HTMLCanvasElement, signal: AbortSignal,
-  tocar: (x: number, y: number) => void, cancelar: () => void) {
+  tocar: (x: number, y: number) => void, cancelar: () => void, habilitada = () => true) {
   const teclas = new Set<string>();
   function limpiar() {
     teclas.clear();
   }
   window.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (!habilitada() || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
     if (e.code === 'Escape') {
       cancelar();
       canvas.focus({ preventScroll: true });
@@ -24,7 +24,7 @@ export function entradaMapa(canvas: HTMLCanvasElement, signal: AbortSignal,
   window.addEventListener('keyup', e => teclas.delete(e.code), { signal });
   window.addEventListener('blur', limpiar, { signal });
   canvas.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || !e.isPrimary) return;
+    if (!habilitada() || e.button !== 0 || !e.isPrimary) return;
     canvas.focus({ preventScroll: true });
     const caja = canvas.getBoundingClientRect();
     tocar((e.clientX - caja.left) / caja.width, (e.clientY - caja.top) / caja.height);

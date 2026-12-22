@@ -7,6 +7,20 @@ import { ACENTO_SALA } from './theme';
 import './map3d.css';
 
 const trazos = {
+  aire: 'M3 8h10a3 3 0 1 0-3-3 M2 12h17a3 3 0 1 0-3-3 M4 16h9a3 3 0 1 1-3 3',
+  pausa: 'M8 5v14M16 5v14',
+  play: 'M6 3l14 9-14 9Z',
+  ajustes: 'M3 6h3M10 6h11M3 12h12M19 12h2M3 18h6M13 18h8M6 4h4v4H6ZM15 10h4v4h-4ZM9 16h4v4H9Z',
+  sonido: 'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14',
+  mudo: 'M3 9h4l5-5v16l-5-5H3ZM16 9l6 6M16 15l6-6',
+  reloj: 'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0ZM12 7v5l3 2',
+  lista: 'M3 6l2 2 3-4M12 6h9M3 13l2 2 3-4M12 13h9M4 20h3M12 20h9',
+  ok: 'M4 12l5 5L20 6', cruz: 'M5 5l14 14M5 19 19 5',
+  ir: 'M5 12h14M13 6l6 6-6 6',
+  alerta: 'M12 3 2 21h20ZM12 10v4M12 17v.1',
+  sol: 'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0ZM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2',
+  luna: 'M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12ZM17 2v7M13.5 5.5h7',
+
   escudos: 'M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M12 7v9',
   tanque: 'M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0C19 10 14 6 12 2Z M8 14q0 3 3 4',
   energia: 'M14 2 4 14h7l-1 8 10-13h-7Z',
@@ -21,13 +35,15 @@ const trazos = {
   puntero: 'm3 3 7 18 2.6-8.4L21 10Z',
   toque: 'M8 13V6a2 2 0 0 1 4 0v4l7 2q2 1 1 5l-2 5h-8l-6-7q-1-4 4-2ZM4 7a6 6 0 1 1 12 0',
 };
-function icono(id: keyof typeof trazos) {
+export function icono(id: keyof typeof trazos) {
   return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + trazos[id] + '"/></svg>';
 }
 
 export function enlaceJuego() {
   const url = new URL(location.href);
   url.searchParams.delete('render');
+  url.searchParams.delete('play');
+  url.searchParams.delete('explore');
   return url.href;
 }
 

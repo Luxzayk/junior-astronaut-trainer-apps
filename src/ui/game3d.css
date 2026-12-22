@@ -1,0 +1,241 @@
+.con-partida .lunar :is(header,nav,.ubicacion), .inicio .lunar, .cercano .lunar .guia { display:none; }
+.con-partida .lunar { --margen:clamp(12px,1.6vw,28px); }
+.con-partida .marca { margin-top:var(--mapa-y); }
+.con-partida .lunar output { top: calc(var(--mapa-y) + 12px); }
+.con-partida .marca.objetivo::before {
+  content:""; position:absolute; right:-4px; top:-5px;
+  width:10px; height:10px; background:var(--acento); border:2px solid #101b32; transform:rotate(45deg);
+}
+.con-partida .marca.urgente { --acento:#ff817a !important; }
+.con-partida .guia { font-size:0.86em; }
+.partida {
+  --verde:#8ff7d4; --claro:#f4f8ff; --texto:#b8c8e6; --rojo:#ff9692;
+  --fondo:linear-gradient(125deg,#14223aef,#0b142af7); --borde:1px solid #91b8f73d;
+  --pad:clamp(12px,1.6vw,28px);
+  color:var(--claro); position:absolute; inset:0; pointer-events:none;
+  font:700 clamp(14px,1.05vw,19px)/1.35 Nunito,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.partida.grande { font-size:clamp(17.5px,1.3125vw,24px); }
+.partida [hidden] { display:none!important; }
+.partida :is(button,a,input,dialog) { pointer-events:auto; }
+.partida :is(button,a) {
+  gap:0.6em; align-items:center; justify-content:center; display:flex; border:var(--borde);
+  background:#20314d; font:inherit; font-weight:800; line-height:1.3;
+  text-decoration:none; color:inherit; border-radius:14px; min-height:44px; cursor:pointer;
+  padding:0.72em 1em; touch-action:manipulation;
+}
+.partida :is(button,a):hover:not(:disabled) { background-color:#304768; }
+.partida :is(button,a,input):focus-visible { outline:3px solid #ffd54f; outline-offset:3px; }
+.partida button:disabled { cursor:default; }
+.partida svg { width:1.35em; height:1.35em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round; flex:none; }
+.partida :is(.principal,.usar) { background:var(--verde); color:#071e27; border-color:transparent; }
+.partida :is(.principal,.usar):hover:not(:disabled) { background-color:#baffed; }
+.partida :is(.barra,.misiones,.ventana,.nota) { border:var(--borde); box-shadow:0 8px 26px #03091d40; background:var(--fondo); }
+.inicio > canvas { pointer-events:none; cursor:default; }
+.inicio .partida { background:linear-gradient(90deg,#070e1eda 0%,#080e1a99 22%,transparent 58%); }
+.partida .portada {
+  position:absolute; left:6.5%; top:50%; transform:translateY(-50%);
+  width:min(33vw,520px); max-height:94%; padding:8px; overflow:auto; pointer-events:auto;
+}
+.portada .marca-juego { display:flex; gap:0.65em; align-items:center; font-weight:800; letter-spacing:0.18em; font-size:0.88em; text-transform:uppercase; color:var(--verde); }
+.portada .marca-juego svg { width:2em; height:2em; }
+.portada h1 { font-size:clamp(46px,5.5vw,86px); font-weight:800; line-height:0.99; letter-spacing:-0.055em; margin:0.32em 0; }
+.portada em { color:var(--verde); font-style:normal; }
+.portada p { color:var(--texto); font-size:1.28em; margin:0 0 2em; }
+.portada .destino { display:flex; align-items:center; gap:0.5em; margin-bottom:0.85em; }
+.portada .destino svg { color:var(--verde); }
+.portada > button { width:100%; margin-top:0.65em; font-size:1.2em; min-height:54px; }
+.portada .principal svg:first-child { fill:currentColor; }
+.portada .principal svg:last-child { margin-left:auto; }
+.pie-menu { display:flex; justify-content:space-between; margin-top:0.8em; }
+.pie-menu :is(button,a) { background:none; border:0; padding-inline:0.4em; color:var(--texto); }
+.cabina .barra {
+  position:absolute; top:var(--pad); left:var(--pad); right:var(--pad); border-radius:20px;
+  padding:0.85em 1.35em; display:flex; align-items:center; gap:2vw; pointer-events:auto;
+}
+.barra :is(.turno,.recurso,.reservas,.reloj,.mandos) { display:flex; align-items:center; gap:0.7em; }
+.barra .turno { border-right:var(--borde); padding-right:2vw; white-space:nowrap; }
+.barra .turno b { font-size:1.1em; }
+.barra .turno svg { color:var(--verde); width:2.1em; height:2.1em; }
+.barra .dias { margin-top:0.45em; display:flex; gap:4px; }
+.dias i { flex:1; height:4px; border-radius:4px; background:#364665; }
+.dias .lleno { background:var(--verde); }
+.barra .reservas { flex:1; gap:2.3vw; }
+.barra .recurso, .barra .recurso div { flex:1; }
+.barra .recurso svg { height:1.6em; width:1.6em; color:var(--color); }
+.barra .cifras { display:flex; justify-content:space-between; gap:0.3em; }
+.barra .cifras b { color:var(--color); }
+.aire { --color:#68d5ff; }
+.energia { --color:#ffda69; }
+.escudo { --color:#c5a2ff; }
+.barra .pista { height:0.54em; margin-top:0.45em; border-radius:12px; overflow:hidden; background:#354462; }
+.pista i { display:block; height:100%; border-radius:inherit; background:var(--color); }
+.recurso[data-nivel=bajo] .cifras b { color:#ffb45c; }
+.recurso[data-nivel=critico] .cifras b,.reloj .final { color:var(--rojo); }
+.recurso[data-nivel=critico] .pista i { background:var(--rojo); }
+.barra .reloj { border-left:var(--borde); padding-left:2vw; }
+.reloj svg { color:var(--verde); width:1.6em; height:1.6em; }
+.reloj small { display:block; font-size:0.74em; color:var(--texto); }
+.reloj time { font-size:1.65em; font-weight:800; line-height:1.1; }
+.barra .mandos { gap:0.45em; }
+.mandos button { padding:0; width:44px; border-radius:13px; }
+.mandos .pausar svg,.sello svg { stroke-width:2.6; }
+.mandos .pausar { color:var(--verde); background:#133840; }
+.cabina .misiones {
+  position:absolute; bottom:var(--pad); left:var(--pad); border-radius:18px; width:min(24vw,360px);
+  padding:0.45em 0.95em; overflow:auto; max-height:38%; pointer-events:auto;
+}
+.misiones :is(.lista,.tarea) { background:none; border-radius:0; border:none; width:100%; justify-content:start; padding:0.66em 0; text-align:left; }
+.misiones .lista { font-size:1.06em; }
+.misiones .lista svg { color:var(--verde); }
+.misiones .lista b { color:var(--verde); border-radius:10px; margin-left:auto; font-size:0.9em; padding:0.23em 0.7em; background:#8cfdd61a; }
+.misiones .tarea { border-top:var(--borde); gap:0.85em; }
+.misiones .tarea svg:first-child { color:var(--tinta); width:1.28em; height:1.28em; }
+.tarea svg:last-child { margin-left:auto; width:1.05em; color:var(--texto); }
+.tarea small { display:block; margin-top:2px; font-weight:700; color:var(--texto); }
+.misiones .tarea.estado-lista { color:var(--verde); }
+.misiones .tarea.estado-perdida { color:var(--rojo); }
+.misiones button:focus-visible { outline-offset:-2px; }
+.cabina :is(.usar,.nota,.alertas) { position:absolute; left:50%; transform:translateX(-50%); }
+.cabina .usar { bottom:var(--pad); font-size:1.12em; z-index:2; }
+.usar kbd { font:inherit; padding:0.1em 0.35em; border:1px solid #061f36a8; border-radius:5px; }
+.cabina .nota { bottom:calc(var(--pad) + 66px); padding:0.8em 1.1em; border-radius:14px; text-align:center; }
+.cabina .alertas { top:calc(var(--pad) + 5.8em); white-space:nowrap; }
+.cabina .fuga { background:#661c30; border-color:#ff9692; }
+.cabina .condicion { padding:0.42em 0.9em; font-size:0.88em; background:#2a2232; color:#ffcf82; border-radius:18px; }
+.partida .minis { position:absolute; inset:0; visibility:hidden; pointer-events:none; }
+.partida .minis.abierto { visibility:visible; pointer-events:auto; z-index:6; background:#050a1877; outline:none; }
+.mapa3d .minis canvas { position:static; cursor:default; }
+.partida .ventana {
+  font:inherit; color:inherit; width:min(420px,82vw); padding:1.75em; border-radius:26px; max-height:80dvh;
+  text-align:center; background:linear-gradient(135deg,#172947,#0c172b 85%); overflow:auto;
+}
+.ventana::backdrop { background:#02091ab5; backdrop-filter:blur(5px); }
+.ventana .sello { width:3.1em; height:3.1em; display:grid; place-items:center; color:var(--verde); border:1px solid #91fbd145;
+  background:#83e8d11a; border-radius:15px; margin:0 auto 0.75em; }
+.ventana .sello svg { width:1.7em; height:1.7em; }
+.ventana h2 { font-size:1.85em; margin:0; letter-spacing:-0.025em; outline:none; line-height:1.2; }
+.ventana p { font-size:1.05em; font-weight:700; color:var(--texto); margin:0.7em 0; white-space:pre-line; }
+.ventana > button { width:100%; margin-top:0.65em; font-size:1.07em; }
+.ventana [role=switch] { justify-content:space-between; text-align:left; }
+.ventana [role=switch]::after { content:""; width:36px; height:20px; flex:none; border-radius:20px;
+  background:radial-gradient(circle at 10px center,#fff 6px, transparent 7px),#536786; }
+.ventana [aria-checked=true]::after { background:radial-gradient(circle at 26px center,#10283c 6px, transparent 7px),var(--verde); }
+.ventana label { display:flex; align-items:center; justify-content:space-between; gap:1em; margin:1em; }
+.ventana input { accent-color:var(--verde); width:46%; min-height:32px; }
+.ventana.ancha { width:min(750px,84vw); }
+.ventana .archivo { color:var(--verde); }
+.ventana .fuente { font-size:0.88em; }
+.ventana .opciones { display:flex; gap:0.85em; margin-top:1.4em; }
+.opciones button { flex:1; padding:1.25em; flex-direction:column; justify-content:flex-start; }
+.opciones button:hover { border-color:var(--verde); }
+.opciones b { font-size:1.22em; }
+.opciones span { flex:1; font-weight:700; color:var(--texto); margin-bottom:0.5em; }
+.opciones small { padding:0.4em 0.8em; border-radius:9px; font-size:0.95em; }
+.gana { background:#143c40; color:var(--verde); }
+.pierde { background:#412537; color:#ffb4af; }
+@media (min-width:980px) and (prefers-reduced-motion:no-preference) {
+  .partida:not(.reducido) button { transition:background-color 140ms,border-color 140ms; }
+}
+@media (max-width:1100px) {
+  .barra .turno svg,.barra .reloj svg,.barra .reloj small,.barra .preferencias { display:none; }
+  .barra .recurso { gap:0.38em; }
+  .con-partida .lunar .guia { display:none; }
+  .cabina .misiones { width:30vw; }
+}
+@media (max-width:930px), (max-height:560px) {
+  .partida .barra { padding:7px 10px; border-radius:14px; gap:1.5vw; }
+  .barra .recurso svg { height:1.2em; width:1.2em; }
+  .barra .recurso .cifras { font-size:0.85em; }
+  .barra .turno b { font-size:0.88em; }
+  .barra .reloj time { font-size:1.25em; }
+  .barra .reservas { gap:1.5vw; }
+  .barra .preferencias,.barra .turno svg,.barra .reloj small,.barra .reloj svg { display:none; }
+  .barra .mandos button { width:36px; min-height:36px; }
+  .cabina .alertas { top:70px; }
+  .partida .portada { left:3%; width:39vw; }
+  .portada p { margin-bottom:0.75em; font-size:1em; }
+  .portada h1 { font-size:2.55em; }
+  .portada > button { min-height:42px; font-size:1em; margin-top:6px; }
+  .portada .destino { margin-bottom:6px; }
+  .ventana .sello { display:none; }
+}
+@media (max-width:759px), (max-height:559px) {
+  .con-partida.inicio .partida { background:linear-gradient(90deg,#070e1afc 2%,#0b1225dd 42%,transparent 99%); }
+  .con-partida .lunar .guia { display:none; }
+  .cabina .misiones { width:auto; max-width:min(330px,72vw); max-height:57%; font-size:0.92em; padding:0 0.8em; z-index:3; }
+  .cabina .usar { bottom:74px; white-space:nowrap; font-size:0.94em; }
+  .cabina .nota { bottom:124px; width:65%; }
+  .barra .cifras span,.mandos .sonido { display:none; }
+  .barra .reservas { gap:2vw; }
+  .barra .recurso div { min-width:32px; }
+  .ventana .opciones { margin-top:0.6em; }
+  .ventana.ancha,.partida .ventana { padding:1em; width:min(80vw,620px); }
+  .ventana h2 { font-size:1.4em; }
+}
+@media (max-width:620px) {
+  .ventana .opciones { flex-direction:column; }
+  .opciones button { padding:0.8em; gap:0.3em; }
+  .opciones span { margin-bottom:0; }
+  .barra .turno { white-space:normal; width:99px; line-height:1; }
+  .partida .barra { left:5px; right:5px; top:6px; padding:6px; gap:1.2vw; font-size:0.87em; }
+  .barra .recurso { flex-direction:column; align-items:stretch; position:relative; }
+  .barra .recurso .cifras { padding-left:14px; justify-content:flex-end; font-size:0.92em; }
+  .barra .recurso svg { position:absolute; top:1px; width:13px; }
+  .barra .pista { margin-top:4px; }
+  .barra .mandos button { width:34px; min-height:38px; }
+  .barra .reloj { padding-left:1vw; }
+  .barra .reloj time { font-size:1.12em; }
+  .cabina .alertas { top:62px; text-align:center; white-space:normal; width:90%; }
+  .cabina .fuga { margin:auto; }
+  .con-partida .lunar .zoom button { width:36px; }
+  .con-partida .lunar .zoom { gap:0; }
+  .cabina .misiones { max-width:calc(100vw - 172px); }
+  .misiones .lista { gap:0.42em; font-size:0.94em; }
+  .misiones .lista svg { display:none; }
+  .cabina .misiones:has([aria-expanded=true]) { width:calc(100vw - 56px); max-width:100%; }
+  .partida.grande .barra { font-size:0.78em; }
+}
+@media (max-width:759px) and (orientation:portrait) {
+  .con-partida.inicio .partida { background:linear-gradient(0deg,#080e1cee 35%,transparent 72%); }
+  .partida .portada { top:66%; left:7%; width:86%; padding:0; max-height:62%; transform:translateY(-50%); }
+  .portada h1 { font-size:clamp(32px,10.8vw,54px); }
+}
+@media (max-height:420px) {
+  .cabina .usar { bottom:14px; }
+  .portada h1 { font-size:2em; }
+  .portada p { display:none; }
+  .partida .ventana { font-size:0.88em; }
+}
+
+.mapa3d:has(.minis.abierto) .guia, .con-partida.cercano .lunar .guia { display:none; }
+.con-partida .lunar .marca.urgente::before { background:#ff817a; }
+.con-partida .cabina .alertas { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:4px; max-width:96vw; }
+.con-partida .cabina .condicion { white-space:normal; text-align:center; }
+.cabina .tareas, .partida .ventana, .partida .portada, .cabina .misiones { touch-action:pan-y; }
+@media(max-width:759px), (max-height:559px) {
+  .tareas-abiertas .lunar .zoom { visibility:hidden; }
+  .cabina .misiones:has([aria-expanded=true]) { background:#101c32; }
+  .con-partida .misiones .tarea { min-height:46px; }
+  .con-partida .cabina .alertas { left:var(--pad); transform:none; justify-content:flex-start; max-width:38vw; }
+  .con-partida .cabina .fuga { font-size:0.85em; padding:0.45em 0.6em; white-space:normal; }
+}
+@media(max-width:620px) {
+  .con-partida .cabina .alertas { max-width:96vw; justify-content:center; }
+}
+@media(max-width:380px) {
+  .con-partida .barra .turno { width:62px; }
+  .con-partida .barra .recurso svg { width:11px; }
+  .con-partida .barra .recurso .cifras { padding-left:11px; font-size:0.83em; }
+}
+
+.cabina .misiones, .ventana { scrollbar-width:thin; scrollbar-color:#51698b transparent; }
+@media (max-aspect-ratio:1/1) {
+  /* Se amplía el lienzo 2D hasta los márgenes del panel de juego de 760 × 540. */
+  .partida .minis { inset:0 -29%; }
+}
+@media (max-width:759px) and (min-height:740px) {
+  .portada > button { min-height:52px; margin-top:12px; font-size:1.12em; }
+  .portada p { margin-bottom:1.4em; font-size:1.12em; }
+}
