@@ -24,8 +24,8 @@ export function vista(ancho: number, alto: number) {
     vertical,
     azimut: (vertical ? 72 : 20) * Math.PI / 180,
     elevacion: (vertical ? 53 : 46) * Math.PI / 180,
-    centro: vertical ? new Vector3(0.3, 0, -1.1) : new Vector3(0.43, 0, -0.14),
-    unidad: vertical ? Math.max(15.8 / ancho, 22 / alto) : Math.max(22.8 / ancho, 14.1 / alto),
+    centro: vertical ? new Vector3(0.3, 0, -0.18) : new Vector3(0.24, 0, -0.42),
+    unidad: vertical ? Math.max(18.6 / ancho, 22 / alto) : Math.max(25.6 / ancho, 14.4 / alto),
   };
 }
 

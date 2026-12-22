@@ -6,7 +6,8 @@ import { gameState as motor } from '../platform/session';
 import { audioEngine } from '../platform/audio/audio';
 import { getAjustes, updateAjustes, type Ajustes } from '../platform/settings';
 import { isDemoEnabled, isDebugEnabled } from '../platform/flags';
-import { misionActiva, usarEstacion } from '../platform/stations';
+import { usarEstacion } from '../platform/stations';
+import { crearMinijuegos } from './minigames/host';
 import type { Navegacion } from '../platform/navigation';
 import { boton, dialogos } from './dialogs3d';
 import { crearHUD } from './hud3d';
@@ -19,15 +20,12 @@ export function crearPartida(root: HTMLElement, nav: Navegacion, signal: AbortSi
   dom.className = 'partida';
   const portada = document.createElement('section');
   portada.className = 'portada';
-  const mini = document.createElement('div');
-  mini.className = 'minis';
-  mini.tabIndex = -1;
-  dom.append(portada, mini);
+  dom.append(portada);
   root.append(dom);
   const dlg = dialogos(dom, motor);
   const { caja, mostrar } = dlg;
-  let enMenu = true, cargando = false, indiceVelocidad = 0;
-  let puente: Awaited<ReturnType<typeof import('../platform/miniBridge').prepararMinijuegos>> | undefined;
+  let enMenu = true, indiceVelocidad = 0;
+  const mini = crearMinijuegos(dom, motor);
   const debug = isDebugEnabled();
   const acciones = { pausa, usar, sonido, ajustes: () => { pausa(); ajustes(); } };
   let hud = crearHUD(dom, nav, getAjustes().sonido, acciones);
@@ -35,7 +33,7 @@ export function crearPartida(root: HTMLElement, nav: Navegacion, signal: AbortSi
   const desconectar = audioEngine.conectarEventosJuego(motor);
 
   function puedeMover() {
-    return !enMenu && !cargando && !caja.open && !mini.classList.contains('abierto');
+    return !enMenu && !caja.open && !mini.abierto();
   }
   function salirModal() {
     if (caja.open) caja.close();
@@ -156,47 +154,22 @@ export function crearPartida(root: HTMLElement, nav: Navegacion, signal: AbortSi
       hud.notificar(t('lobby.sintonizarOk', { aviso }));
     });
   }
-  async function usar() {
+  function usar() {
     const id = nav.cercana?.id;
     if (!puedeMover() || !id) return;
     nav.ruta = [];
-    if (misionActiva(motor, id) && !puente) {
-      cargando = true;
-      mostrar(t('partida.espera'), '', 'reloj');
-      try {
-        const { prepararMinijuegos } = await import('../platform/miniBridge');
-        if (signal.aborted) return;
-        puente = await prepararMinijuegos(mini, signal);
-        caja.close();
-      } catch {
-        if (signal.aborted) return;
-        caja.close();
-        hud.notificar(t('partida.error'));
-        return;
-      } finally {
-        cargando = false;
-      }
-    }
     if (signal.aborted) return;
     const mensaje = usarEstacion(motor, id, lobby);
     if (mensaje) hud.notificar(mensaje);
   }
   const bajas = [
+    motor.on('minijuego:abrir', mini.abrir),
     motor.on('jornada:nueva', () => {
       hud.notificar('');
       reiniciarMapa();
     }),
     motor.on('estado:cambio', ({ estado }) => {
-      const jugandoMini = estado === 'minijuego';
-      if (jugandoMini !== mini.classList.contains('abierto')) {
-        mini.classList.toggle('abierto', jugandoMini);
-        hud.hud.inert = jugandoMini;
-        if (jugandoMini) {
-          puente?.resume();
-          puente?.scale.refresh();
-          mini.focus();
-        } else puente?.pause();
-      }
+      if (estado !== 'minijuego') mini.cerrar();
       if (estado !== 'pausa') caja.close();
       if (estado === 'apagon') dlg.apagon();
       if (estado === 'finJornada' || estado === 'evacuacion') dlg.cierre(motor.getSnapshot(), menu);
@@ -210,7 +183,7 @@ export function crearPartida(root: HTMLElement, nav: Navegacion, signal: AbortSi
     }),
   ];
   window.addEventListener('keydown', e => {
-    if (e.repeat || enMenu || cargando || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (e.repeat || enMenu || e.ctrlKey || e.metaKey || e.isComposing) return;
     if (caja.open) {
       if (e.code === 'KeyP' && motor.getSnapshot().estado === 'pausa') salirModal();
       return;
@@ -223,7 +196,7 @@ export function crearPartida(root: HTMLElement, nav: Navegacion, signal: AbortSi
     if (e.code === 'KeyP' || e.code === 'Escape') {
       e.preventDefault();
       pausa();
-    } else if (e.code === 'KeyE') void usar();
+    } else if (e.code === 'KeyE') usar();
     if (!debug) return;
     if (e.altKey && /^Digit[1-5]$/.test(e.code)) {
       e.preventDefault();
@@ -237,6 +210,7 @@ export function crearPartida(root: HTMLElement, nav: Navegacion, signal: AbortSi
 
   signal.addEventListener('abort', () => {
     bajas.forEach(baja => baja());
+    mini.cerrar();
     desconectar();
     hud.destruir();
     dom.remove();
@@ -248,11 +222,10 @@ export function crearPartida(root: HTMLElement, nav: Navegacion, signal: AbortSi
 
   return {
     puedeMover,
-    suspender() { puente?.pause(); },
-    reanudar() { if (mini.classList.contains('abierto')) puente?.resume(); },
     actualizar(dt: number) {
-      if (enMenu || cargando) return;
+      if (enMenu) return;
       motor.tick(dt * DEBUG_VELOCIDADES[indiceVelocidad]);
+      mini.actualizar(dt);
       hud.actualizar(motor.getSnapshot(), motor.obtenerDuracionJornadaActual());
     },
   };

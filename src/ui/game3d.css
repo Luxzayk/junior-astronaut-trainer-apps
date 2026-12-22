@@ -104,9 +104,6 @@
 .cabina .alertas { top:calc(var(--pad) + 5.8em); white-space:nowrap; }
 .cabina .fuga { background:#661c30; border-color:#ff9692; }
 .cabina .condicion { padding:0.42em 0.9em; font-size:0.88em; background:#2a2232; color:#ffcf82; border-radius:18px; }
-.partida .minis { position:absolute; inset:0; visibility:hidden; pointer-events:none; }
-.partida .minis.abierto { visibility:visible; pointer-events:auto; z-index:6; background:#050a1877; outline:none; }
-.mapa3d .minis canvas { position:static; cursor:default; }
 .partida .ventana {
   font:inherit; color:inherit; width:min(420px,82vw); padding:1.75em; border-radius:26px; max-height:80dvh;
   text-align:center; background:linear-gradient(135deg,#172947,#0c172b 85%); overflow:auto;
@@ -209,7 +206,7 @@
   .partida .ventana { font-size:0.88em; }
 }
 
-.mapa3d:has(.minis.abierto) .guia, .con-partida.cercano .lunar .guia { display:none; }
+.con-partida.cercano .lunar .guia { display:none; }
 .con-partida .lunar .marca.urgente::before { background:#ff817a; }
 .con-partida .cabina .alertas { display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:4px; max-width:96vw; }
 .con-partida .cabina .condicion { white-space:normal; text-align:center; }
@@ -231,10 +228,6 @@
 }
 
 .cabina .misiones, .ventana { scrollbar-width:thin; scrollbar-color:#51698b transparent; }
-@media (max-aspect-ratio:1/1) {
-  /* Se amplía el lienzo 2D hasta los márgenes del panel de juego de 760 × 540. */
-  .partida .minis { inset:0 -29%; }
-}
 @media (max-width:759px) and (min-height:740px) {
   .portada > button { min-height:52px; margin-top:12px; font-size:1.12em; }
   .portada p { margin-bottom:1.4em; font-size:1.12em; }

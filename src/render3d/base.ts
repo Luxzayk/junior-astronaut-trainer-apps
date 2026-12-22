@@ -1,7 +1,7 @@
 import {
   BoxGeometry, BufferGeometry, CircleGeometry, Color, CylinderGeometry, DodecahedronGeometry,
   Float32BufferAttribute, Group, InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  Object3D, Vector3,
+  Object3D, PlaneGeometry, SphereGeometry, Vector3,
 } from 'three';
 import { crearFlujo } from '../core/random';
 import { MAP_COLS, MAP_ROWS } from '../core/world/grid';
@@ -9,12 +9,25 @@ import { CRATERES_DECORATIVOS, isWalkable, obtenerSalaEnTile, SALAS } from '../c
 import { estaciones } from '../platform/navigation';
 import { ACENTO_SALA, COLORES } from '../ui/theme';
 import { mundo } from './camera';
+import { instalarModulos } from './modules';
+import { marcarCubierta } from './markings';
 
 // Las piezas estáticas comparten una geometría y una llamada de dibujo por familia.
 function piezas(base: Group) {
+  // Oclusión de contacto en la cara interior de las paredes. El alfa se
+  // interpola desde el zócalo hasta el suelo, en un único lote sin texturas.
+  const borde = new PlaneGeometry().rotateX(-Math.PI / 2);
+  borde.setAttribute('color', new Float32BufferAttribute([
+    1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0.65, 1, 1, 1, 0.65,
+  ], 4));
   const formas = {
+    borde,
     bloque: new BoxGeometry(), luz: new BoxGeometry(), roca: new DodecahedronGeometry(1, 0),
     disco: new CylinderGeometry(1, 1, 1, 12), anillo: new CylinderGeometry(1, 1, 1, 24),
+    foco: new CylinderGeometry(1, 1, 1, 12),
+    bisel: new CylinderGeometry(0.73, 1, 1, 12),
+    tubo: new CylinderGeometry(1, 1, 1, 7),
+    tapa: new SphereGeometry(1, 12, 4, 0, 2 * Math.PI, 0, Math.PI / 2),
     sombra: new CircleGeometry(1, 16).rotateX(-Math.PI / 2),
   };
   type Tipo = keyof typeof formas;
@@ -32,25 +45,28 @@ function piezas(base: Group) {
   function terminar() {
     const mate = new MeshStandardMaterial({ flatShading: true, roughness: 0.9 });
     for (const [tipo, lista] of lotes) {
-      const material = tipo === 'sombra'
-        ? new MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0.38 })
-        : tipo === 'luz' ? new MeshBasicMaterial() : mate;
+      const material = tipo === 'borde'
+        ? new MeshBasicMaterial({ transparent: true, depthWrite: false, vertexColors: true })
+        : tipo === 'sombra'
+        ? new MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0.46 })
+        : tipo === 'luz' || tipo === 'foco' ? new MeshBasicMaterial() : mate;
       const malla = new InstancedMesh(formas[tipo], material, lista.length);
       lista.forEach(({ pieza, color }, i) => {
         pieza.updateMatrix();
         malla.setMatrixAt(i, pieza.matrix);
         malla.setColorAt(i, new Color(color));
       });
+      malla.name = tipo;
       base.add(malla);
     }
   }
   return { poner, terminar };
 }
 
-type Poner = ReturnType<typeof piezas>['poner'];
+export type Poner = ReturnType<typeof piezas>['poner'];
 
-function terreno(base: Group, poner: Poner) {
-  const azar = crearFlujo(2026, 'suelo');
+function terreno(base: Group, poner: Poner, semilla: number) {
+  const azar = crearFlujo(semilla, 'suelo');
   const vertices: number[] = [], colores: number[] = [];
   const punto = (x: number, z: number, y: number) => new Vector3(x, y, z);
   function cara(a: Vector3, b: Vector3, c: Vector3, tono: number) {
@@ -67,7 +83,7 @@ function terreno(base: Group, poner: Poner) {
     const angulo = Math.PI * 2 * i / n;
     const redondear = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 0.68);
     return [redondear(Math.cos(angulo)) * (11.65 + azar() * 0.72),
-      redondear(Math.sin(angulo)) * (6.65 + azar() * 0.72)];
+      redondear(Math.sin(angulo)) * (6.65 + azar() * 0.72 + (i > n / 2 ? 0.5 : 0))];
   });
   for (let paso = 1; paso <= 9; paso++) {
     const lateral = paso > 7;
@@ -80,27 +96,37 @@ function terreno(base: Group, poner: Poner) {
     });
     for (let i = 0; i < n; i++) {
       const j = (i + 1) % n;
-      const tono = lateral ? (paso === 8 ? 0x303852 : 0x202740) : 0x505977;
+      const tono = lateral ? (paso === 8 ? 0x353d63 : 0x222648) : 0x606788;
       cara(borde[i], nuevo[j], nuevo[i], tono);
       if (paso > 1) cara(borde[i], borde[j], nuevo[j], tono);
     }
     borde = nuevo;
   }
 
-  for (const { x, y, radio } of CRATERES_DECORATIVOS) {
-    const p = mundo({ x, y });
-    const r = radio / 44;
+  const impactos = CRATERES_DECORATIVOS.map(c => {
+    const { x, z } = mundo(c);
+    return { x, z, r: c.radio / 44 };
+  });
+  // Los secundarios comparten la semilla del relieve, nunca la de la simulación.
+  for (let i = 0; i < 45; i++) {
+    const x = azar() * 21 - 10.5, z = azar() * 12 - 6, r = 0.12 + azar() * 0.23;
+    if ((Math.abs(x) / 10.6) ** 3 + (Math.abs(z) / 6) ** 3 > 1) continue;
+    if (isWalkable(Math.floor(x + MAP_COLS / 2), Math.floor(z + MAP_ROWS / 2))) continue;
+    if (impactos.every(p => Math.hypot(p.x - x, p.z - z) > (p.r + r) * 1.45)) impactos.push({ x, z, r });
+  }
+  for (const p of impactos) {
+    const r = p.r;
     const borde = Array.from({ length: 12 }, (_, i) => {
       const a = i * Math.PI / 6;
       const d = (0.9 + azar() * 0.2) * r;
       const vert = (s: number, h: number) => punto(p.x + Math.cos(a) * d * s, p.z + Math.sin(a) * d * s, h);
-      return [vert(1.27, -0.6), vert(1, -0.34 + azar() * 0.07), vert(0.74, -0.45)];
+      return [vert(1.34, -0.61), vert(1, -0.42 + (0.08 + azar() * 0.09) * r), vert(0.7, -0.46)];
     });
     borde.forEach(([a, b, c], i) => {
       const [d, e, f] = borde[(i + 1) % borde.length];
-      cara(a, b, d, 0x68708a); cara(b, e, d, 0x68708a);
-      cara(b, c, e, 0x3f4767); cara(c, f, e, 0x3f4767);
-      cara(c, punto(p.x, p.z, -0.47), f, 0x323952);
+      cara(a, b, d, 0x858aab); cara(b, e, d, 0x858aab);
+      cara(b, c, e, 0x464966); cara(c, f, e, 0x464966);
+      cara(c, punto(p.x, p.z, -0.47), f, 0x323858);
     });
   }
   const geo = new BufferGeometry();
@@ -109,15 +135,13 @@ function terreno(base: Group, poner: Poner) {
   geo.computeVertexNormals();
   base.add(new Mesh(geo, new MeshStandardMaterial({ flatShading: true, vertexColors: true })));
 
-  for (let i = 0; i < 360; i++) {
+  for (let i = 0; i < 490; i++) {
     const x = azar() * 22.6 - 11.3, z = azar() * 13 - 6.5;
     if ((Math.abs(x) / 11.3) ** 3 + (Math.abs(z) / 6.5) ** 3 > 1) continue;
     const ocupado = [-0.45, 0.45].some(dx => [-0.45, 0.45].some(dz =>
       isWalkable(Math.floor(x + dx + MAP_COLS / 2), Math.floor(z + dz + MAP_ROWS / 2))));
-    if (ocupado || CRATERES_DECORATIVOS.some(c => {
-      const centro = mundo(c);
-      return Math.hypot(x - centro.x, z - centro.z) < c.radio / 36;
-    })) continue;
+    const bajoVehiculo = Math.abs(x + 5.36) < 1.28 && Math.abs(z - 2.89) < 1.04;
+    if (ocupado || bajoVehiculo || impactos.some(c => Math.hypot(x - c.x, z - c.z) < c.r * 1.23)) continue;
     const r = 0.045 + azar() ** 4 * 0.32;
     const roca = poner('roca', azar() > 0.4 ? 0x7b8499 : 0x424b66, x, -0.48, z, r, r * 0.9, r * 0.85, azar() * 6);
     roca.rotation.z = azar();
@@ -125,10 +149,10 @@ function terreno(base: Group, poner: Poner) {
   }
 }
 
-export function construirBase() {
+export function construirBase(semilla = 2026) {
   const base = new Group();
   const { poner, terminar } = piezas(base);
-  terreno(base, poner);
+  terreno(base, poner, semilla);
   const oscuro = 0x27314c, acero = 0x62708c, claro = 0xced8e7;
   for (let fila = 0; fila < MAP_ROWS; fila++) {
     for (let col = 0; col < MAP_COLS; col++) {
@@ -137,11 +161,17 @@ export function construirBase() {
       const sala = obtenerSalaEnTile(col, fila);
       const acento = sala ? ACENTO_SALA[sala.id] : COLORES.aire;
       poner('bloque', oscuro, x, -0.38, z, 1, 0.7, 1);
-      poner('bloque', sala ? 0x94a3be : acero, x, -0.055, z, 0.986, 0.11, 0.986);
+      poner('bloque', sala ? 0x798ea9 : 0x526381, x, -0.055, z, 0.98, 0.11, 0.98);
       // Juntas enrasadas en la cubierta y marcas de paso en las entradas.
       if (sala) {
         for (const signo of [-1, 1]) {
           poner('bloque', acero, x + signo * 0.41, 0.002, z + signo * 0.41, 0.05, 0.008, 0.05);
+        }
+      } else {
+        const giro = fila === 5 || fila === 6 ? 0 : Math.PI / 2;
+        for (const i of [-1, 0, 1]) {
+          poner('bloque', oscuro, x + Math.cos(giro) * i * 0.21, 0.002, z + Math.sin(giro) * i * 0.21,
+            0.055, 0.006, 0.62, giro);
         }
       }
       for (const [dx, dz] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
@@ -157,9 +187,14 @@ export function construirBase() {
         const angulo = dx ? Math.PI / 2 : 0;
         const bx = x + dx * 0.5, bz = z + dz * 0.5;
         const h = !sala ? 0.12 : (dz > 0 || dx > 0) ? 0.23 : 0.59;
+        const ancho = sala ? 0.48 : 0.3;
+        poner('borde', COLORES.sombra, bx - dx * ancho / 2, 0.007, bz - dz * ancho / 2,
+          1, 1, ancho, Math.atan2(dx, dz));
         poner('bloque', acero, bx, h / 2 - 0.28, bz, 0.996, h + 0.52, 0.22, angulo);
-        poner('bloque', claro, bx, h - 0.07, bz, 0.97, 0.15, 0.25, angulo);
-        poner('luz', acento, bx, h + 0.009, bz, 0.79, 0.012, 0.058, angulo);
+        poner('bloque', claro, bx, h - 0.07, bz, 0.966, 0.17, 0.29, angulo);
+        poner('bloque', oscuro, bx, h + 0.016, bz, 0.85, 0.012, 0.16, angulo);
+        poner('luz', acento, bx, h + 0.026, bz, 0.77, 0.012, 0.086, angulo);
+        poner('bloque', claro, bx + dx * 0.13, -0.16, bz + dz * 0.13, 0.17, 0.54, 0.08, angulo);
         poner('bloque', oscuro, bx + dx * 0.115, -0.16, bz + dz * 0.115, 0.83, 0.18, 0.035, angulo);
         poner('bloque', 0x242b45, bx + 0.14, -0.46, bz - 0.08, 1, 0.036, 0.62, angulo);
       }
@@ -175,15 +210,6 @@ export function construirBase() {
       poner('bloque', claro, x, 0.41, z, 0.39, 0.26, 0.39);
       poner('luz', acento, x, 0.55, z, 0.26, 0.04, 0.26);
     }
-    // Un bloque de servicio contra la pared. La superficie transitable no cambia.
-    const cx = x1 - 0.78;
-    for (let i = 0; i < 2; i++) {
-      const x = cx - i * 0.55;
-      poner('bloque', oscuro, x, 0.29, z0 - 0.02, 0.53, 0.57, 0.48);
-      poner('bloque', claro, x, 0.61, z0 - 0.02, 0.51, 0.14, 0.46);
-      poner('luz', acento, x, 0.45, z0 + 0.225, 0.3, 0.07, 0.025);
-      for (let j = 0; j < 3; j++) poner('bloque', acero, x, 0.69, z0 - 0.115 + 0.085 * j, 0.32, 0.016, 0.045);
-    }
   }
 
   for (const estacion of estaciones) {
@@ -193,8 +219,14 @@ export function construirBase() {
     poner('disco', oscuro, x, 0.06, z, 0.47, 0.115, 0.47);
     poner('disco', acento, x, 0.128, z, 0.39, 0.038, 0.39);
     poner('disco', oscuro, x, 0.152, z, 0.3, 0.02, 0.3);
-    poner('anillo', acento, x, 0.165, z, 0.16, 0.02, 0.16);
+    poner('foco', acento, x, 0.165, z, 0.16, 0.02, 0.16);
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      poner('luz', acento, x + 0.55 * Math.sin(a), 0.012, z + 0.55 * Math.cos(a), 0.26, 0.01, 0.05, a);
+    }
   }
+  instalarModulos(base, poner);
+  marcarCubierta(base);
   terminar();
   return base;
 }

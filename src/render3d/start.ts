@@ -17,6 +17,7 @@ import { getAjustes } from '../platform/settings';
 import { construirBase } from './base';
 import { colocarCamara, mundo, tocarSuelo, vista } from './camera';
 import { crearAstronauta } from './player';
+import { crearPlaneta } from './earth';
 
 function liberar(escena: Scene) {
   const materiales = new Set<Material>(), geometrias = new Set<BufferGeometry>();
@@ -46,8 +47,11 @@ function iniciar(root: HTMLElement) {
   const { signal } = vida;
   const escena = new Scene();
   const camara = new OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-  const sol = new DirectionalLight(0xfff4dd, 2.45);
-  sol.position.set(-6, 10, 4);
+  const planeta = crearPlaneta();
+  camara.add(planeta);
+  escena.add(camara);
+  const sol = new DirectionalLight(0xfff0dc, 3.15);
+  sol.position.set(-9, 11, 5);
   const astronauta = crearAstronauta();
   const nav = new Navegacion();
   const explorar = new URLSearchParams(location.search).get('explore') === '1';
@@ -58,7 +62,7 @@ function iniciar(root: HTMLElement) {
   puntos.frustumCulled = false;
   const meta = new Mesh(new RingGeometry(0.25, 0.32, 24), verde);
   meta.rotation.x = -Math.PI / 2;
-  escena.add(sol, new HemisphereLight(0xdfebff, 0x9bafff, 1.64), construirBase(), astronauta.grupo, puntos, meta);
+  escena.add(sol, new HemisphereLight(0xd5e3ff, 0x879cff, 1.28), construirBase(), astronauta.grupo, puntos, meta);
 
   estrellas(root);
   canvas.tabIndex = 0;
@@ -90,6 +94,10 @@ function iniciar(root: HTMLElement) {
     centro.copy(config.centro);
     if (nivel > 0) centro.lerp(mundo(nav.posicion), 1 - 1 / (escala * escala));
     colocarCamara(camara, ancho, alto, escala, centro);
+    const radio = Math.min(ancho, alto) * 0.066 * config.unidad / escala;
+    planeta.scale.setScalar(radio);
+    planeta.position.set(camara.right * 0.76, camara.top * (vertical ? 0.79 : 0.72), -69);
+    planeta.visible = nivel === 0 && !explorar && (vertical || ancho > alto * 1.12);
     panel.botones[0].disabled = nivel <= -1;
     panel.botones[2].disabled = nivel >= 4;
     const linea = Math.max(18, escala / config.unidad * 1.04);
@@ -186,13 +194,11 @@ function iniciar(root: HTMLElement) {
       inicio = performance.now();
       cuadros = 0;
       redimensionar();
-      partida?.reanudar();
       bucle.iniciar();
     }
   }
   function suspender() {
     entrada.limpiar();
-    partida?.suspender();
     bucle.detener();
   }
   document.addEventListener('visibilitychange', () => document.hidden ? suspender() : reanudar(), { signal });

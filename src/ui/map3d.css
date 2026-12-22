@@ -64,6 +64,10 @@
 .lunar .marca svg { color:var(--acento); }
 .lunar .marca:is(:hover,.activa) { background:var(--acento); color:#0b1427; z-index:1; border-color:#fff8; }
 .lunar .marca:is(:hover,.activa) svg { color:inherit; }
+.lunar .marca[aria-current="location"] {
+  transform:translate(-50%,calc(-100% - var(--linea) * 0.36));
+}
+.lunar .marca[aria-current="location"]::after { display:none; }
 .lunar output { right:var(--margen); top:calc(var(--margen) + 54px); color:var(--verde); background:#081123df; padding:0.4em; font:13px monospace; }
 .lunar aside, .mapa3d .fallo { text-align:center; margin:auto; background:#0b1427; padding:1.4em; border-radius:12px; }
 .lunar aside { inset:40% 15% auto; z-index:3; }
