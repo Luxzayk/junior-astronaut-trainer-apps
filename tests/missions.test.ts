@@ -4,7 +4,7 @@ import {
   COSTO_INTENTO_NODOS,
   ELECCIONES,
   MAX_JORNADAS,
-} from '../src/game/balance';
+} from '../src/core/game/balance';
 import {
   contarMisionesJornada,
   formatearSignoValor,
@@ -13,8 +13,8 @@ import {
   obtenerMisionesDeJornada,
   obtenerOpcionesPorTipoEleccion,
   obtenerSiguienteMisionPendiente,
-} from '../src/game/missions';
-import { gameState } from '../src/game/state';
+} from '../src/core/game/missions';
+import { gameState } from '../src/platform/session';
 
 describe('Sistema de misiones de 5 jornadas y elecciones por estación', () => {
   beforeEach(() => {

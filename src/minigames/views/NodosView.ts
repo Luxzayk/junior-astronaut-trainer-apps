@@ -1,9 +1,9 @@
 // Vista del minijuego "Nodos" adaptada a MinigameView
 
 import Phaser from 'phaser';
-import { NODOS_COLS, NODOS_FILAS } from '../../game/balance';
-import { getAjustes } from '../../game/settings';
-import { t } from '../../i18n';
+import { NODOS_COLS, NODOS_FILAS } from '../../core/game/balance';
+import { getAjustes } from '../../platform/settings';
+import { t } from '../../core/i18n';
 import {
   COLORES,
   COLORES_HEX,
@@ -19,19 +19,11 @@ import {
   rotarCeldaNodos,
   type CeldaNodos,
   type TableroNodos,
-} from '../nodos';
-import type { MinigameParams, MinigameResult, MinigameView } from '../types';
+} from '../../core/minigames/nodos';
+import type { MinigameParams, MinigameResult } from '../../core/minigames/types';
+import type { MinigameView } from '../view';
 
-function crearRngOpcional(semilla?: number): (() => number) | undefined {
-  if (typeof semilla !== 'number' || !Number.isFinite(semilla)) {
-    return undefined;
-  }
-  let estado = (Math.floor(semilla) >>> 0) || 1;
-  return () => {
-    estado = (estado * 1664525 + 1013904223) >>> 0;
-    return estado / 0x100000000;
-  };
-}
+import { crearRng } from '../../core/random';
 
 export class NodosView implements MinigameView {
   private host: Phaser.GameObjects.Container | null = null;
@@ -64,7 +56,7 @@ export class NodosView implements MinigameView {
     this.focusFila = 1;
     this.focoVisible = false;
 
-    const rng = crearRngOpcional(params.semilla);
+    const rng = crearRng(params.semilla);
     this.tablero = generarPuzzleNodos(NODOS_COLS, NODOS_FILAS, rng);
 
     const gridCy = 12;

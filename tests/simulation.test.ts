@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   ELECCIONES,
-} from '../src/game/balance';
+} from '../src/core/game/balance';
 import {
   obtenerOpcionesApagon,
   obtenerOpcionesEventoClima,
-} from '../src/game/events';
-import { simularSemana } from '../src/game/simulation';
-import type { RecursoNombre } from '../src/game/state';
+} from '../src/core/game/events';
+import { simularSemana } from '../src/core/game/simulation';
+import type { RecursoNombre } from '../src/core/game/state';
 
 function normalizarEfecto(
   ef: Partial<Record<RecursoNombre, number>>,

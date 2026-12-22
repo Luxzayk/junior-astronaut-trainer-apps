@@ -5,12 +5,11 @@ import { crearWidgetMascota, type WidgetMascota } from '../art/mascota';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config';
 import {
   DURACION_ANIMACION_CIERRE_MS,
-  FX_MAX_PARTICULAS,
   RECARGA_COMPLETA,
-} from '../game/balance';
-import { ESTACIONES, obtenerNombreSala, type SalaId, tileACentroPx } from '../game/map';
-import { getAjustes } from '../game/settings';
-import { t } from '../i18n';
+} from '../core/game/balance';
+import { ESTACIONES, obtenerNombreSala, type SalaId, tileACentroPx } from '../core/world/map';
+import { getAjustes } from '../platform/settings';
+import { t } from '../core/i18n';
 import {
   COLORES,
   COLORES_HEX,
@@ -19,7 +18,7 @@ import {
   FUENTE_FAMILIA,
   TAMANOS_TEXTO,
 } from '../ui/theme';
-import { limitarParticulas } from './efectos';
+import { calcularParticulasChispas } from '../core/game/efectos';
 
 export type TipoAnimacionCierre =
   | 'completa'
@@ -37,15 +36,6 @@ export interface OpcionesSecuenciaCierre {
 export interface ControlSecuenciaCierre {
   skip: () => void;
   destroy: () => void;
-}
-
-const MAX_CHISPAS_INCOMPLETA = 24; // <= FX_MAX_PARTICULAS (60)
-
-export function calcularParticulasChispas(movimientoReducido: boolean): number {
-  if (movimientoReducido) {
-    return 0;
-  }
-  return Math.min(FX_MAX_PARTICULAS, limitarParticulas(MAX_CHISPAS_INCOMPLETA));
 }
 
 function dibujarCapsulaEscape(g: Phaser.GameObjects.Graphics): void {

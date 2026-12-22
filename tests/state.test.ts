@@ -7,8 +7,8 @@ import {
   SEGUNDO_EVENTO_CLIMA,
   SEGUNDO_EVENTO_FUGA,
   VENTANA_FUGA,
-} from '../src/game/balance';
-import { gameState } from '../src/game/state';
+} from '../src/core/game/balance';
+import { gameState } from '../src/platform/session';
 
 describe('GameStateManager (state.ts)', () => {
   beforeEach(() => {

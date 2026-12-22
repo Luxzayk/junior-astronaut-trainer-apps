@@ -1,8 +1,8 @@
 // Vista del minijuego "Escudo" adaptada a MinigameView
 
 import Phaser from 'phaser';
-import { getAjustes } from '../../game/settings';
-import { t } from '../../i18n';
+import { getAjustes } from '../../platform/settings';
+import { t } from '../../core/i18n';
 import { dibujarIconoEnergia, dibujarIconoEscudo } from '../../ui/icons';
 import {
   COLORES,
@@ -23,8 +23,9 @@ import {
   tick,
   type DireccionTormenta,
   type NivelEscudo,
-} from '../escudo';
-import type { MinigameParams, MinigameResult, MinigameView } from '../types';
+} from '../../core/minigames/escudo';
+import type { MinigameParams, MinigameResult } from '../../core/minigames/types';
+import type { MinigameView } from '../view';
 
 interface PanelVisual {
   id: number;

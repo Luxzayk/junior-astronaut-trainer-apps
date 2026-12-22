@@ -11,20 +11,20 @@ import {
   obtenerTextoFuenteCurado,
   obtenerTextoNinosCurado,
   parsearEventosLoaderSeguro,
-} from '../src/data/eventosLoader';
+} from '../src/core/data/eventosLoader';
 import {
   EFECTOS_EVENTO_FLR,
   EFECTOS_EVENTO_TORMENTA_GRANDE,
-} from '../src/game/balance';
+} from '../src/core/game/balance';
 import {
   SEMANAS,
   elegirSemanaAlAzar,
   formatearVentanaSemana,
   obtenerEventosDeSemana,
   semanaTieneDatosVerificados,
-} from '../src/game/semanas';
-import { getAjustes, resetAjustes } from '../src/game/settings';
-import { gameState } from '../src/game/state';
+} from '../src/core/game/semanas';
+import { getAjustes, resetAjustes } from '../src/platform/settings';
+import { gameState } from '../src/platform/session';
 
 describe('Cargador de eventos curados (DONKI local) y 3 semanas', () => {
   afterEach(() => {
@@ -177,7 +177,7 @@ describe('Cargador de eventos curados (DONKI local) y 3 semanas', () => {
         textoNinos: { es: 'Evento J3', en: 'J3 event' },
         verificado: true,
       },
-    ]);
+    ], console.warn);
 
     const ev = provider.obtenerPorId('semana-1-j3');
     expect(ev?.nivel).toBe('media');
@@ -210,11 +210,11 @@ describe('Cargador de eventos curados (DONKI local) y 3 semanas', () => {
   it('no lanza excepciones ante JSON roto o corrupto y devuelve fallback seguro', () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    expect(parsearEventosLoaderSeguro(null)).toEqual([]);
-    expect(parsearEventosLoaderSeguro('corrupto')).toEqual([]);
-    expect(parsearEventosLoaderSeguro({ mal: true })).toEqual([]);
+    expect(parsearEventosLoaderSeguro(null, console.warn)).toEqual([]);
+    expect(parsearEventosLoaderSeguro('corrupto', console.warn)).toEqual([]);
+    expect(parsearEventosLoaderSeguro({ mal: true }, console.warn)).toEqual([]);
 
-    const providerRoto = new LocalProvider({ invalido: 123 });
+    const providerRoto = new LocalProvider({ invalido: 123 }, console.warn);
     expect(providerRoto.obtenerTodos()).toEqual([]);
 
     const fallback = providerRoto.obtenerPorSemanaYJornada('semana-2', 5);

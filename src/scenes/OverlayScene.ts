@@ -3,23 +3,23 @@
 import Phaser from 'phaser';
 import { valorConteo, RECURSOS_HUD } from '../ui/hudFx';
 import { UI_CONFIG } from '../ui/uiConfig';
-import type { GastoRecursos } from '../game/closing';
-import { audioEngine } from '../audio/audio';
+import type { GastoRecursos } from '../core/game/closing';
+import { audioEngine } from '../platform/audio/audio';
 import { GAME_HEIGHT, GAME_WIDTH, SCENE_KEYS } from '../config';
-import { MAX_JORNADAS } from '../game/balance';
+import { MAX_JORNADAS } from '../core/game/balance';
 import {
   IDS_GLOSARIO_CIERRE,
   type IdTerminoGlosario,
-} from '../game/glosario';
+} from '../core/data/glosario';
 import {
   getAjustes,
   suscribirAjustes,
   updateAjustes,
   type Idioma,
-} from '../game/settings';
-import { gameState, type GameState } from '../game/state';
-import { tutorialManager } from '../game/tutorial';
-import { t } from '../i18n';
+} from '../platform/settings';
+import { gameState, tutorialManager } from '../platform/session';
+import type { GameState } from '../core/game/state';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco, type ItemFoco } from '../ui/focus';
 import {
   crearModalGlosario,
@@ -32,10 +32,8 @@ import {
   dibujarIconoLobby,
   dibujarIconoSonido,
 } from '../ui/icons';
-import {
-  crearWidgetMascota,
-  estadoMascota,
-} from '../art/mascota';
+import { crearWidgetMascota } from '../art/mascota';
+import { estadoMascota } from '../core/game/mascota';
 import {
   crearSecuenciaCierre,
   type ControlSecuenciaCierre,

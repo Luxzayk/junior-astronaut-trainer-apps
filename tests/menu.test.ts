@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { generarEstrellas } from '../src/art/texturas';
-import { crearEventoEjemploFallback, localEventosProvider, type EventoClimaCurado } from '../src/data/eventosLoader';
-import { SEMANAS } from '../src/game/semanas';
-import { t } from '../src/i18n';
+import { crearEventoEjemploFallback, localEventosProvider, type EventoClimaCurado } from '../src/core/data/eventosLoader';
+import { SEMANAS } from '../src/core/game/semanas';
+import { t } from '../src/core/i18n';
 import { MENU, menuLayout, ORDEN_FOCO_MENU, vecinoMenu, type RectMenu } from '../src/ui/menuLayout';
 import { menuViewModel, formatearFechaMenu } from '../src/ui/menuViewModel';
 import { contrastRatio } from '../src/ui/contrast';

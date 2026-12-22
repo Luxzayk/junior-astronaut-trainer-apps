@@ -2,14 +2,15 @@
 
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH, SCENE_KEYS } from '../config';
-import { MAX_JORNADAS } from '../game/balance';
+import { MAX_JORNADAS } from '../core/game/balance';
 import {
   generarInformeFinal,
   type DatosInformeFinal,
-} from '../game/informe';
-import { getAjustes, suscribirAjustes } from '../game/settings';
-import { gameState, type GameState } from '../game/state';
-import { t } from '../i18n';
+} from '../core/game/informe';
+import { getAjustes, suscribirAjustes } from '../platform/settings';
+import { gameState } from '../platform/session';
+import type { GameState } from '../core/game/state';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco, type ItemFoco } from '../ui/focus';
 import {
   dibujarIconoAire,
@@ -18,11 +19,8 @@ import {
   dibujarIconoMisionActiva,
   dibujarIconoMisionLista,
 } from '../ui/icons';
-import {
-  crearWidgetMascota,
-  estadoMascota,
-  obtenerFraseMascota,
-} from '../art/mascota';
+import { crearWidgetMascota } from '../art/mascota';
+import { estadoMascota, obtenerFraseMascota } from '../core/game/mascota';
 import {
   crearSecuenciaCierre,
   type ControlSecuenciaCierre,

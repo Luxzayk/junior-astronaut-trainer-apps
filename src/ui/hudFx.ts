@@ -1,6 +1,6 @@
-import { DEMO_EVENTO_SEGUNDO } from '../game/balance';
-import type { DefinicionJornada } from '../game/jornadas';
-import type { ModoJuego } from '../game/state';
+import { DEMO_EVENTO_SEGUNDO } from '../core/game/balance';
+import type { DefinicionJornada } from '../core/game/jornadas';
+import type { ModoJuego } from '../core/game/state';
 import { UI_CONFIG } from './uiConfig';
 
 export interface EstadoBarraFx {

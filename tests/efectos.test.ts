@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { calcularParticulasChispas } from '../src/fx/cierres';
 import {
+  calcularParticulasChispas,
   evaluarEfectosActivos,
   limitarParticulas,
-} from '../src/fx/efectos';
-import { FX_MAX_PARTICULAS } from '../src/game/balance';
+} from '../src/core/game/efectos';
+import { FX_MAX_PARTICULAS } from '../src/core/game/balance';
 
 describe('Evaluación de efectos por estado de recursos', () => {
   it('evalúa umbrales inclusivos exactos de Aire (36, 35, 16, 15, 14)', () => {

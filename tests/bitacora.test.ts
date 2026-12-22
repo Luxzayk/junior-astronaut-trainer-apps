@@ -3,14 +3,14 @@ import {
   crearEntradaBitacora,
   filtrarDecisionesDificiles,
   filtrarEntradasPorJornada,
-} from '../src/game/bitacora';
+} from '../src/core/game/bitacora';
 import {
   COSTO_INTENTO_MINIJUEGO,
   EFECTOS_APAGON,
   EFECTOS_EVENTO_FLR,
   ELECCIONES,
-} from '../src/game/balance';
-import { GameStateManager } from '../src/game/state';
+} from '../src/core/game/balance';
+import { GameStateManager } from '../src/core/game/state';
 
 describe('Bitácora de decisiones y acciones', () => {
   it('registra intentos, elecciones, eventos, apagones y fugas con sus deltas y persiste entre jornadas', () => {

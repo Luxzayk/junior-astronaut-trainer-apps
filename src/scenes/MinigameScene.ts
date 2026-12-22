@@ -9,19 +9,19 @@ import {
   NODOS_COLS,
   NODOS_FILAS,
   VALVULAS_MIN_PASOS,
-} from '../game/balance';
-import type { SalaId } from '../game/map';
-import { obtenerCostoIntento } from '../game/missions';
-import { getAjustes, suscribirAjustes } from '../game/settings';
-import { gameState } from '../game/state';
-import { t } from '../i18n';
+} from '../core/game/balance';
+import type { SalaId } from '../core/world/map';
+import { obtenerCostoIntento } from '../core/game/missions';
+import { getAjustes, suscribirAjustes } from '../platform/settings';
+import { gameState } from '../platform/session';
+import { t } from '../core/i18n';
 import { crearVistaMinijuego } from '../minigames/registry';
 import type {
   MinigameId,
   MinigameParams,
   MinigameResult,
-  MinigameView,
-} from '../minigames/types';
+} from '../core/minigames/types';
+import type { MinigameView } from '../minigames/view';
 import {
   dibujarIconoAire,
   dibujarIconoEnergia,

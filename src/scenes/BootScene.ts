@@ -3,7 +3,7 @@
 import Phaser from 'phaser';
 import { generarTexturasJuego, TEXTURA_ASTRONAUTA } from '../art/texturas';
 import { isDemoEnabled, SCENE_KEYS } from '../config';
-import { gameState } from '../game/state';
+import { gameState } from '../platform/session';
 import { lanzarEscenasJuego } from './MenuScene';
 
 export { TEXTURA_ASTRONAUTA };

@@ -34,7 +34,7 @@ describe('Política cero red en tiempo de ejecución (src/)', () => {
     const archivosConAudioFxArt = archivos.filter((ruta) => {
       const rel = relative(process.cwd(), ruta).replace(/\\/g, '/');
       return (
-        rel.startsWith('src/audio/') ||
+        rel.startsWith('src/platform/audio/') ||
         rel.startsWith('src/fx/') ||
         rel.startsWith('src/art/')
       );
@@ -42,9 +42,9 @@ describe('Política cero red en tiempo de ejecución (src/)', () => {
     expect(archivosConAudioFxArt.length).toBeGreaterThanOrEqual(6);
 
     const archivosConUrlsDocPermitidas = new Set([
-      'src/data/fuentes.ts',
-      'src/data/creditos.ts',
-      'src/i18n.ts',
+      'src/core/data/fuentes.ts',
+      'src/core/data/creditos.ts',
+      'src/core/i18n/index.ts',
     ]);
 
     for (const ruta of archivos) {
@@ -73,8 +73,9 @@ describe('Política cero red en tiempo de ejecución (src/)', () => {
         `${rel} no debe importar archivos .raw.json`,
       ).not.toContain('.raw.json');
 
+      expect(contenidoSinComentarios, rel).not.toMatch(/\b(?:WebSocket|EventSource|sendBeacon)\b|\b(?:GEMINI|NASA)_API_KEY\b/);
       const permitidoApiNasa =
-        rel === 'src/data/fuentes.ts' || rel === 'src/i18n.ts';
+        rel === 'src/core/data/fuentes.ts' || rel === 'src/core/i18n/index.ts';
       if (!permitidoApiNasa) {
         expect(
           contenidoSinComentarios,

@@ -1,14 +1,14 @@
 // Escena de ajustes accesibles: idioma, texto grande, movimiento reducido y tutorial
 
 import Phaser from 'phaser';
-import { audioEngine } from '../audio/audio';
+import { audioEngine } from '../platform/audio/audio';
 import { GAME_HEIGHT, GAME_WIDTH, SCENE_KEYS } from '../config';
 import {
   getAjustes,
   resetAjustes,
   updateAjustes,
-} from '../game/settings';
-import { t } from '../i18n';
+} from '../platform/settings';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco, type ItemFoco } from '../ui/focus';
 import {
   dibujarIconoMisionActiva,

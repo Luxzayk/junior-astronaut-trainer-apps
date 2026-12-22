@@ -3,9 +3,9 @@ import {
   estadoMascota,
   obtenerFraseMascota,
   type EstadoMascota,
-} from '../src/art/mascota';
-import { DATOS_CREDITOS } from '../src/data/creditos';
-import { FUENTES_DATOS } from '../src/data/fuentes';
+} from '../src/core/game/mascota';
+import { DATOS_CREDITOS } from '../src/core/data/creditos';
+import { FUENTES_DATOS } from '../src/core/data/fuentes';
 
 describe('Mascota procedural Luni', () => {
   it('evalúa los 4 estados de ánimo en límites exactos (50, 49, 35, 34, 15, 14)', () => {

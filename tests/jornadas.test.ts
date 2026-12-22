@@ -1,15 +1,13 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   ELECCIONES,
   MAX_JORNADAS,
-} from '../src/game/balance';
-import { JORNADAS } from '../src/game/jornadas';
-import { ESTACIONES } from '../src/game/map';
-import type { RecursoNombre } from '../src/game/state';
+} from '../src/core/game/balance';
+import { JORNADAS } from '../src/core/game/jornadas';
+import { ESTACIONES } from '../src/core/world/map';
+import type { RecursoNombre } from '../src/core/game/state';
 
-vi.mock('phaser', () => ({ default: {} }));
-
-import { MINIGAME_REGISTRY } from '../src/minigames/registry';
+import { MINIGAME_IDS } from '../src/core/minigames/types';
 
 function esDominada(
   a: Readonly<Record<RecursoNombre, number>>,
@@ -34,14 +32,13 @@ describe('Integridad de las 5 jornadas, elecciones y eventos', () => {
 
   it('cada misión tiene estación y minijuego válidos en registry', () => {
     const estacionesValidas = new Set(ESTACIONES.map((e) => e.salaId));
-    const minijuegosValidos = new Set(Object.keys(MINIGAME_REGISTRY));
+    const minijuegosValidos = new Set(MINIGAME_IDS);
 
     for (const j of JORNADAS) {
       expect(j.misiones.length).toBeGreaterThan(0);
       for (const m of j.misiones) {
         expect(estacionesValidas.has(m.estacionId)).toBe(true);
         expect(minijuegosValidos.has(m.minijuego)).toBe(true);
-        expect(typeof MINIGAME_REGISTRY[m.minijuego]).toBe('function');
       }
     }
   });

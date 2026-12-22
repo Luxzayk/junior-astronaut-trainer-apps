@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { TILE } from '../src/config';
-import { VELOCIDAD_JUGADOR } from '../src/game/balance';
-import { ESTACIONES, isWalkable, obtenerSalaEnTile } from '../src/game/map';
-import { encontrarCamino } from '../src/game/pathfinding';
+import { VELOCIDAD_JUGADOR } from '../src/core/game/balance';
+import { ESTACIONES, isWalkable, obtenerSalaEnTile } from '../src/core/world/map';
+import { encontrarCamino } from '../src/core/world/pathfinding';
 
 describe('Pathfinding BFS (pathfinding.ts)', () => {
   it('encuentra camino de Energía a Invernadero pasando por el Lobby', () => {

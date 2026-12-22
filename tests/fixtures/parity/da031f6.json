@@ -1,0 +1,2553 @@
+{
+  "commit": "da031f67b897f2580f09a261ad96a6d0aa3fbe00",
+  "semana": "semana-1",
+  "defaults": {
+    "nivelJ3": "media",
+    "nivelJ5": "fuerte",
+    "recursosIniciales": {
+      "aire": 75,
+      "energia": 75,
+      "escudo": 75
+    }
+  },
+  "cases": [
+    {
+      "politica": "perfecto",
+      "opciones": {},
+      "esperado": {
+        "politica": "perfecto",
+        "semanaCompletada": true,
+        "evacuado": false,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": null,
+        "segundoEvacuacion": null,
+        "minimosSemana": {
+          "aire": 20.27500000000102,
+          "energia": 14.870000000000253,
+          "escudo": 12.62999999999938
+        },
+        "finalesSemana": {
+          "aire": 20.27500000000102,
+          "energia": 34.720000000000255,
+          "escudo": 12.62999999999938
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 51.00399999999962,
+              "escudo": 71.32500000000022
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 70.91999999999962,
+              "escudo": 86.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 46.781999999999826,
+              "escudo": 75.46999999999969
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 66.67999999999984,
+              "escudo": 75.46999999999969
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 53.7150000000009,
+              "energia": 38.399999999999984,
+              "escudo": 57.86999999999963
+            },
+            "finales": {
+              "aire": 53.7150000000009,
+              "energia": 58.27999999999999,
+              "escudo": 57.86999999999963
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 39.275000000001185,
+              "energia": 27.8580000000001,
+              "escudo": 43.379999999999505
+            },
+            "finales": {
+              "aire": 39.275000000001185,
+              "energia": 47.7200000000001,
+              "escudo": 43.379999999999505
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 20.27500000000102,
+              "energia": 14.870000000000253,
+              "escudo": 12.62999999999938
+            },
+            "finales": {
+              "aire": 20.27500000000102,
+              "energia": 34.720000000000255,
+              "escudo": 12.62999999999938
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "mediocre",
+      "opciones": {},
+      "esperado": {
+        "politica": "mediocre",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": 5,
+        "segundoEvacuacion": 112,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 33.782000000000004,
+              "escudo": 52.79250000000062
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 53.68000000000001,
+              "escudo": 52.79250000000062
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 12.042500000000507
+            },
+            "finales": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 12.042500000000507
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 8.87200000000105,
+              "energia": 4.858000000000205,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 18.43500000000105,
+              "energia": 19.720000000000205,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 112,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "pasivo",
+      "opciones": {},
+      "esperado": {
+        "politica": "pasivo",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 3,
+        "jornadaEvacuacion": 3,
+        "segundoEvacuacion": 26,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 49.74749999999989,
+          "escudo": 52.63500000000045
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 61.379999999999924,
+          "escudo": 52.63500000000045
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "energia"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 0,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 4.642999999999873,
+              "energia": 49.74749999999989,
+              "escudo": 55.47000000000037
+            },
+            "finales": {
+              "aire": 14.319999999999872,
+              "energia": 64.61999999999989,
+              "escudo": 55.47000000000037
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 26,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "invernadero"
+          }
+        ]
+      }
+    },
+    {
+      "politica": "perfecto",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "media",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "perfecto",
+        "semanaCompletada": true,
+        "evacuado": false,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": null,
+        "segundoEvacuacion": null,
+        "minimosSemana": {
+          "aire": 20.27500000000102,
+          "energia": 14.870000000000253,
+          "escudo": 22.629999999999335
+        },
+        "finalesSemana": {
+          "aire": 20.27500000000102,
+          "energia": 34.720000000000255,
+          "escudo": 22.629999999999335
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 51.00399999999962,
+              "escudo": 71.32500000000022
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 70.91999999999962,
+              "escudo": 86.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 46.781999999999826,
+              "escudo": 75.46999999999969
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 66.67999999999984,
+              "escudo": 75.46999999999969
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 53.7150000000009,
+              "energia": 38.399999999999984,
+              "escudo": 57.86999999999963
+            },
+            "finales": {
+              "aire": 53.7150000000009,
+              "energia": 58.27999999999999,
+              "escudo": 57.86999999999963
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 39.275000000001185,
+              "energia": 27.8580000000001,
+              "escudo": 43.379999999999505
+            },
+            "finales": {
+              "aire": 39.275000000001185,
+              "energia": 47.7200000000001,
+              "escudo": 43.379999999999505
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 20.27500000000102,
+              "energia": 14.870000000000253,
+              "escudo": 22.629999999999335
+            },
+            "finales": {
+              "aire": 20.27500000000102,
+              "energia": 34.720000000000255,
+              "escudo": 22.629999999999335
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "mediocre",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "media",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "mediocre",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": 5,
+        "segundoEvacuacion": 112,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 33.782000000000004,
+              "escudo": 52.79250000000062
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 53.68000000000001,
+              "escudo": 52.79250000000062
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 12.042500000000507
+            },
+            "finales": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 12.042500000000507
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 8.87200000000105,
+              "energia": 4.858000000000205,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 18.43500000000105,
+              "energia": 19.720000000000205,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 112,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "pasivo",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "media",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "pasivo",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 3,
+        "jornadaEvacuacion": 3,
+        "segundoEvacuacion": 26,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 49.74749999999989,
+          "escudo": 52.63500000000045
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 61.379999999999924,
+          "escudo": 52.63500000000045
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "energia"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 0,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 4.642999999999873,
+              "energia": 49.74749999999989,
+              "escudo": 55.47000000000037
+            },
+            "finales": {
+              "aire": 14.319999999999872,
+              "energia": 64.61999999999989,
+              "escudo": 55.47000000000037
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 26,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "invernadero"
+          }
+        ]
+      }
+    },
+    {
+      "politica": "perfecto",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "perfecto",
+        "semanaCompletada": true,
+        "evacuado": false,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": null,
+        "segundoEvacuacion": null,
+        "minimosSemana": {
+          "aire": 20.27500000000102,
+          "energia": 14.870000000000253,
+          "escudo": 12.62999999999938
+        },
+        "finalesSemana": {
+          "aire": 20.27500000000102,
+          "energia": 34.720000000000255,
+          "escudo": 12.62999999999938
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 51.00399999999962,
+              "escudo": 71.32500000000022
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 70.91999999999962,
+              "escudo": 86.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 46.781999999999826,
+              "escudo": 75.46999999999969
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 66.67999999999984,
+              "escudo": 75.46999999999969
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 53.7150000000009,
+              "energia": 38.399999999999984,
+              "escudo": 57.86999999999963
+            },
+            "finales": {
+              "aire": 53.7150000000009,
+              "energia": 58.27999999999999,
+              "escudo": 57.86999999999963
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 39.275000000001185,
+              "energia": 27.8580000000001,
+              "escudo": 43.379999999999505
+            },
+            "finales": {
+              "aire": 39.275000000001185,
+              "energia": 47.7200000000001,
+              "escudo": 43.379999999999505
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 20.27500000000102,
+              "energia": 14.870000000000253,
+              "escudo": 12.62999999999938
+            },
+            "finales": {
+              "aire": 20.27500000000102,
+              "energia": 34.720000000000255,
+              "escudo": 12.62999999999938
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "mediocre",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "mediocre",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": 5,
+        "segundoEvacuacion": 112,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 33.782000000000004,
+              "escudo": 52.79250000000062
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 53.68000000000001,
+              "escudo": 52.79250000000062
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 12.042500000000507
+            },
+            "finales": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 12.042500000000507
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 8.87200000000105,
+              "energia": 4.858000000000205,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 18.43500000000105,
+              "energia": 19.720000000000205,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 112,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "pasivo",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "pasivo",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 3,
+        "jornadaEvacuacion": 3,
+        "segundoEvacuacion": 26,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 49.74749999999989,
+          "escudo": 52.63500000000045
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 61.379999999999924,
+          "escudo": 52.63500000000045
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "energia"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 0,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 4.642999999999873,
+              "energia": 49.74749999999989,
+              "escudo": 55.47000000000037
+            },
+            "finales": {
+              "aire": 14.319999999999872,
+              "energia": 64.61999999999989,
+              "escudo": 55.47000000000037
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 26,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "invernadero"
+          }
+        ]
+      }
+    },
+    {
+      "politica": "perfecto",
+      "opciones": {
+        "nivelJ3": "fuerte",
+        "nivelJ5": "media",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "perfecto",
+        "semanaCompletada": true,
+        "evacuado": false,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": null,
+        "segundoEvacuacion": null,
+        "minimosSemana": {
+          "aire": 20.27500000000102,
+          "energia": 9.870000000000195,
+          "escudo": 24.62999999999934
+        },
+        "finalesSemana": {
+          "aire": 20.27500000000102,
+          "energia": 29.720000000000194,
+          "escudo": 24.62999999999934
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 51.00399999999962,
+              "escudo": 71.32500000000022
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 70.91999999999962,
+              "escudo": 86.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 46.781999999999826,
+              "escudo": 75.46999999999969
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 66.67999999999984,
+              "escudo": 75.46999999999969
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 53.7150000000009,
+              "energia": 38.399999999999984,
+              "escudo": 47.869999999999635
+            },
+            "finales": {
+              "aire": 53.7150000000009,
+              "energia": 58.27999999999999,
+              "escudo": 47.869999999999635
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 39.275000000001185,
+              "energia": 27.8580000000001,
+              "escudo": 33.37999999999951
+            },
+            "finales": {
+              "aire": 39.275000000001185,
+              "energia": 47.7200000000001,
+              "escudo": 33.37999999999951
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 20.27500000000102,
+              "energia": 9.870000000000195,
+              "escudo": 24.62999999999934
+            },
+            "finales": {
+              "aire": 20.27500000000102,
+              "energia": 29.720000000000194,
+              "escudo": 24.62999999999934
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "mediocre",
+      "opciones": {
+        "nivelJ3": "fuerte",
+        "nivelJ5": "media",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "mediocre",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": 5,
+        "segundoEvacuacion": 112,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 33.782000000000004,
+              "escudo": 52.79250000000062
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 53.68000000000001,
+              "escudo": 52.79250000000062
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 2.0425000000005515
+            },
+            "finales": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 2.0425000000005515
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 8.87200000000105,
+              "energia": 4.858000000000205,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 18.43500000000105,
+              "energia": 19.720000000000205,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 112,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "pasivo",
+      "opciones": {
+        "nivelJ3": "fuerte",
+        "nivelJ5": "media",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "pasivo",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 3,
+        "jornadaEvacuacion": 3,
+        "segundoEvacuacion": 26,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 49.74749999999989,
+          "escudo": 52.63500000000045
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 61.379999999999924,
+          "escudo": 52.63500000000045
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "energia"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 0,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 4.642999999999873,
+              "energia": 49.74749999999989,
+              "escudo": 55.47000000000037
+            },
+            "finales": {
+              "aire": 14.319999999999872,
+              "energia": 64.61999999999989,
+              "escudo": 55.47000000000037
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 26,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "invernadero"
+          }
+        ]
+      }
+    },
+    {
+      "politica": "perfecto",
+      "opciones": {
+        "nivelJ3": "fuerte",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "perfecto",
+        "semanaCompletada": true,
+        "evacuado": false,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": null,
+        "segundoEvacuacion": null,
+        "minimosSemana": {
+          "aire": 20.27500000000102,
+          "energia": 9.870000000000195,
+          "escudo": 14.629999999999361
+        },
+        "finalesSemana": {
+          "aire": 20.27500000000102,
+          "energia": 29.720000000000194,
+          "escudo": 14.629999999999361
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 51.00399999999962,
+              "escudo": 71.32500000000022
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 70.91999999999962,
+              "escudo": 86.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 46.781999999999826,
+              "escudo": 75.46999999999969
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 66.67999999999984,
+              "escudo": 75.46999999999969
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 53.7150000000009,
+              "energia": 38.399999999999984,
+              "escudo": 47.869999999999635
+            },
+            "finales": {
+              "aire": 53.7150000000009,
+              "energia": 58.27999999999999,
+              "escudo": 47.869999999999635
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 39.275000000001185,
+              "energia": 27.8580000000001,
+              "escudo": 33.37999999999951
+            },
+            "finales": {
+              "aire": 39.275000000001185,
+              "energia": 47.7200000000001,
+              "escudo": 33.37999999999951
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 20.27500000000102,
+              "energia": 9.870000000000195,
+              "escudo": 14.629999999999361
+            },
+            "finales": {
+              "aire": 20.27500000000102,
+              "energia": 29.720000000000194,
+              "escudo": 14.629999999999361
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "mediocre",
+      "opciones": {
+        "nivelJ3": "fuerte",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "mediocre",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": 5,
+        "segundoEvacuacion": 112,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 68.34999999999987,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 73.07999999999936,
+              "energia": 55.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 65.00499999999953,
+              "energia": 33.782000000000004,
+              "escudo": 52.79250000000062
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 53.68000000000001,
+              "escudo": 52.79250000000062
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 2.0425000000005515
+            },
+            "finales": {
+              "aire": 46.875000000000924,
+              "energia": 30.28000000000026,
+              "escudo": 2.0425000000005515
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 8.87200000000105,
+              "energia": 4.858000000000205,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 18.43500000000105,
+              "energia": 19.720000000000205,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 112,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "pasivo",
+      "opciones": {
+        "nivelJ3": "fuerte",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 75,
+          "energia": 75,
+          "escudo": 75
+        }
+      },
+      "esperado": {
+        "politica": "pasivo",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 3,
+        "jornadaEvacuacion": 3,
+        "segundoEvacuacion": 26,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 49.74749999999989,
+          "escudo": 52.63500000000045
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 61.379999999999924,
+          "escudo": 52.63500000000045
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "finales": {
+              "aire": 43.07999999999992,
+              "energia": 64.91999999999962,
+              "escudo": 66.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "energia"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 0,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 4.642999999999873,
+              "energia": 49.74749999999989,
+              "escudo": 55.47000000000037
+            },
+            "finales": {
+              "aire": 14.319999999999872,
+              "energia": 64.61999999999989,
+              "escudo": 55.47000000000037
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 26,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 61.379999999999924,
+              "escudo": 52.63500000000045
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "invernadero"
+          }
+        ]
+      }
+    },
+    {
+      "politica": "perfecto",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 70,
+          "energia": 70,
+          "escudo": 70
+        }
+      },
+      "esperado": {
+        "politica": "perfecto",
+        "semanaCompletada": true,
+        "evacuado": false,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": null,
+        "segundoEvacuacion": null,
+        "minimosSemana": {
+          "aire": 18.280000000000385,
+          "energia": 9.870000000000266,
+          "escudo": 7.629999999999431
+        },
+        "finalesSemana": {
+          "aire": 18.280000000000385,
+          "energia": 29.720000000000265,
+          "escudo": 7.629999999999431
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 63.34999999999989,
+              "energia": 46.00399999999962,
+              "escudo": 66.32500000000022
+            },
+            "finales": {
+              "aire": 68.07999999999937,
+              "energia": 65.91999999999962,
+              "escudo": 81.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 60.00499999999945,
+              "energia": 41.781999999999876,
+              "escudo": 70.46999999999969
+            },
+            "finales": {
+              "aire": 67.32000000000009,
+              "energia": 61.67999999999988,
+              "escudo": 70.46999999999969
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 51.720000000000276,
+              "energia": 33.40000000000018,
+              "escudo": 52.869999999999635
+            },
+            "finales": {
+              "aire": 51.720000000000276,
+              "energia": 53.280000000000186,
+              "escudo": 52.869999999999635
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 37.280000000000555,
+              "energia": 22.85800000000017,
+              "escudo": 38.37999999999951
+            },
+            "finales": {
+              "aire": 37.280000000000555,
+              "energia": 42.72000000000017,
+              "escudo": 38.37999999999951
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 18.280000000000385,
+              "energia": 9.870000000000266,
+              "escudo": 7.629999999999431
+            },
+            "finales": {
+              "aire": 18.280000000000385,
+              "energia": 29.720000000000265,
+              "escudo": 7.629999999999431
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "mediocre",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 70,
+          "energia": 70,
+          "escudo": 70
+        }
+      },
+      "esperado": {
+        "politica": "mediocre",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": 5,
+        "segundoEvacuacion": 108,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 63.34999999999989,
+              "energia": 50.91999999999962,
+              "escudo": 61.18000000000024
+            },
+            "finales": {
+              "aire": 68.07999999999937,
+              "energia": 50.91999999999962,
+              "escudo": 61.18000000000024
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 60.00499999999945,
+              "energia": 28.78199999999989,
+              "escudo": 47.79250000000048
+            },
+            "finales": {
+              "aire": 67.32000000000009,
+              "energia": 48.67999999999989,
+              "escudo": 47.79250000000048
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 44.88000000000038,
+              "energia": 25.28,
+              "escudo": 7.042500000000416
+            },
+            "finales": {
+              "aire": 44.88000000000038,
+              "energia": 25.28,
+              "escudo": 7.042500000000416
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 6.877000000000492,
+              "energia": 0,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 16.44000000000049,
+              "energia": 15,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 108,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "pasivo",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 70,
+          "energia": 70,
+          "escudo": 70
+        }
+      },
+      "esperado": {
+        "politica": "pasivo",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 2,
+        "jornadaEvacuacion": 2,
+        "segundoEvacuacion": 117,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 44.874999999999886,
+          "escudo": 50.64850000000026
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 44.874999999999886,
+          "escudo": 50.64850000000026
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 38.080000000000055,
+              "energia": 59.91999999999962,
+              "escudo": 61.18000000000024
+            },
+            "finales": {
+              "aire": 38.080000000000055,
+              "energia": 59.91999999999962,
+              "escudo": 61.18000000000024
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "energia"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 117,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 0,
+              "energia": 44.874999999999886,
+              "escudo": 50.64850000000026
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 44.874999999999886,
+              "escudo": 50.64850000000026
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "energia"
+          }
+        ]
+      }
+    },
+    {
+      "politica": "perfecto",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 80,
+          "energia": 80,
+          "escudo": 80
+        }
+      },
+      "esperado": {
+        "politica": "perfecto",
+        "semanaCompletada": true,
+        "evacuado": false,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": null,
+        "segundoEvacuacion": null,
+        "minimosSemana": {
+          "aire": 20.27500000000102,
+          "energia": 19.87000000000036,
+          "escudo": 17.629999999998994
+        },
+        "finalesSemana": {
+          "aire": 20.27500000000102,
+          "energia": 39.72000000000036,
+          "escudo": 17.629999999998994
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 73.34999999999987,
+              "energia": 56.00399999999962,
+              "escudo": 76.32500000000022
+            },
+            "finales": {
+              "aire": 74.72999999999949,
+              "energia": 75.91999999999962,
+              "escudo": 91.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 66.65499999999966,
+              "energia": 51.781999999999826,
+              "escudo": 80.46999999999969
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 71.67999999999984,
+              "escudo": 80.46999999999969
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 53.7150000000009,
+              "energia": 43.39999999999996,
+              "escudo": 62.86999999999929
+            },
+            "finales": {
+              "aire": 53.7150000000009,
+              "energia": 63.279999999999966,
+              "escudo": 62.86999999999929
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 39.275000000001185,
+              "energia": 32.85800000000019,
+              "escudo": 48.379999999999164
+            },
+            "finales": {
+              "aire": 39.275000000001185,
+              "energia": 52.72000000000019,
+              "escudo": 48.379999999999164
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 2,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 20.27500000000102,
+              "energia": 19.87000000000036,
+              "escudo": 17.629999999998994
+            },
+            "finales": {
+              "aire": 20.27500000000102,
+              "energia": 39.72000000000036,
+              "escudo": 17.629999999998994
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "mediocre",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 80,
+          "energia": 80,
+          "escudo": 80
+        }
+      },
+      "esperado": {
+        "politica": "mediocre",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 5,
+        "jornadaEvacuacion": 5,
+        "segundoEvacuacion": 112,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 0,
+          "escudo": 0
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 73.34999999999987,
+              "energia": 60.91999999999962,
+              "escudo": 71.18000000000052
+            },
+            "finales": {
+              "aire": 74.72999999999949,
+              "energia": 60.91999999999962,
+              "escudo": 71.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "completa",
+            "misionesHechas": 1,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 66.65499999999966,
+              "energia": 38.782000000000004,
+              "escudo": 57.7925000000003
+            },
+            "finales": {
+              "aire": 69.31500000000064,
+              "energia": 58.68000000000001,
+              "escudo": 57.7925000000003
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 46.875000000000924,
+              "energia": 35.280000000000314,
+              "escudo": 17.042500000000132
+            },
+            "finales": {
+              "aire": 46.875000000000924,
+              "energia": 35.280000000000314,
+              "escudo": 17.042500000000132
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "escudos"
+          },
+          {
+            "jornada": 4,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 1,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 8.87200000000105,
+              "energia": 9.858000000000276,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 18.43500000000105,
+              "energia": 24.720000000000276,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 5,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 112,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 0,
+              "escudo": 0
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": null
+          }
+        ]
+      }
+    },
+    {
+      "politica": "pasivo",
+      "opciones": {
+        "nivelJ3": "media",
+        "nivelJ5": "fuerte",
+        "recursosIniciales": {
+          "aire": 80,
+          "energia": 80,
+          "escudo": 80
+        }
+      },
+      "esperado": {
+        "politica": "pasivo",
+        "semanaCompletada": false,
+        "evacuado": true,
+        "jornadaAlcanzada": 3,
+        "jornadaEvacuacion": 3,
+        "segundoEvacuacion": 35,
+        "minimosSemana": {
+          "aire": 0,
+          "energia": 54.74749999999989,
+          "escudo": 56.69000000000008
+        },
+        "finalesSemana": {
+          "aire": 0,
+          "energia": 65.29999999999973,
+          "escudo": 56.69000000000008
+        },
+        "jornadas": [
+          {
+            "jornada": 1,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "incompleta",
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 48.079999999999785,
+              "energia": 69.91999999999962,
+              "escudo": 71.18000000000052
+            },
+            "finales": {
+              "aire": 48.079999999999785,
+              "energia": 69.91999999999962,
+              "escudo": 71.18000000000052
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "energia"
+          },
+          {
+            "jornada": 2,
+            "completadaSinEvacuacion": true,
+            "evacuado": false,
+            "segundoEvacuacion": null,
+            "tipoCierre": "refuerzo",
+            "misionesHechas": 0,
+            "misionesTotal": 1,
+            "minimos": {
+              "aire": 9.642999999999738,
+              "energia": 54.74749999999989,
+              "escudo": 60.46999999999997
+            },
+            "finales": {
+              "aire": 19.319999999999737,
+              "energia": 69.61999999999989,
+              "escudo": 60.46999999999997
+            },
+            "aguaBajaActiva": false,
+            "moduloDanadoAlCerrar": "invernadero"
+          },
+          {
+            "jornada": 3,
+            "completadaSinEvacuacion": false,
+            "evacuado": true,
+            "segundoEvacuacion": 35,
+            "tipoCierre": null,
+            "misionesHechas": 0,
+            "misionesTotal": 2,
+            "minimos": {
+              "aire": 0,
+              "energia": 65.29999999999973,
+              "escudo": 56.69000000000008
+            },
+            "finales": {
+              "aire": 0,
+              "energia": 65.29999999999973,
+              "escudo": 56.69000000000008
+            },
+            "aguaBajaActiva": true,
+            "moduloDanadoAlCerrar": "invernadero"
+          }
+        ]
+      }
+    }
+  ]
+}

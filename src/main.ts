@@ -6,9 +6,9 @@ import '@fontsource/nunito/700.css';
 import '@fontsource/nunito/800.css';
 
 import Phaser from 'phaser';
-import { audioEngine } from './audio/audio';
+import { audioEngine } from './platform/audio/audio';
 import { GAME_HEIGHT, GAME_WIDTH } from './config';
-import { gameState } from './game/state';
+import { gameState } from './platform/session';
 import { AjustesScene } from './scenes/AjustesScene';
 import { ApagonScene } from './scenes/ApagonScene';
 import { BaseScene } from './scenes/BaseScene';

@@ -6,7 +6,7 @@ import {
   TERMINOS_GLOSARIO,
   listarTerminosGlosario,
   obtenerTerminoGlosario,
-} from '../src/game/glosario';
+} from '../src/core/data/glosario';
 
 describe('Glosario educativo ES/EN', () => {
   it('incluye los 8 términos esperados con IDs únicos', () => {

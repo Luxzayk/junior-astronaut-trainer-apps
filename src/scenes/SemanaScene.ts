@@ -4,15 +4,15 @@ import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH, SCENE_KEYS } from '../config';
 import {
   formatearVentanaSemana,
-  obtenerSemanaActiva,
+  obtenerSemanaPorId,
   SEMANAS,
   elegirSemanaAlAzar,
   semanaTieneDatosVerificados,
   type DefinicionSemana,
-} from '../game/semanas';
-import { getAjustes, updateAjustes } from '../game/settings';
-import { gameState } from '../game/state';
-import { t } from '../i18n';
+} from '../core/game/semanas';
+import { getAjustes, updateAjustes } from '../platform/settings';
+import { gameState } from '../platform/session';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco, type ItemFoco } from '../ui/focus';
 import {
   dibujarIconoMisionActiva,
@@ -41,7 +41,7 @@ export class SemanaScene extends Phaser.Scene {
     const ajustes = getAjustes();
     const idioma = ajustes.idioma;
     const textoGrande = ajustes.textoGrande;
-    const semanaActiva = obtenerSemanaActiva();
+    const semanaActiva = obtenerSemanaPorId(getAjustes().ultimaSemana);
 
     const fondo = this.add.graphics();
     fondo.fillStyle(COLORES.fondoLienzo, 1);

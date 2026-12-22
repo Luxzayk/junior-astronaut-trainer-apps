@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NODOS_COLS, NODOS_FILAS } from '../src/game/balance';
+import { NODOS_COLS, NODOS_FILAS } from '../src/core/game/balance';
 import {
   evaluarConexionesNodos,
   generarPuzzleNodos,
@@ -7,7 +7,7 @@ import {
   rotarCeldaNodos,
   type CeldaNodos,
   type TableroNodos,
-} from '../src/minigames/nodos';
+} from '../src/core/minigames/nodos';
 
 function crearRngDeterminista(semillaInicial: number): () => number {
   let estado = semillaInicial >>> 0;

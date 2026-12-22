@@ -1,3 +1,5 @@
+import type { SalaId } from '../core/world/map';
+
 // Paleta visual, tipografía y métricas de interfaz
 
 export const COLORES_HEX = {
@@ -65,6 +67,15 @@ export const COLORES = {
   pistaBarra: 0x0d1326,
   sombra: 0x050812,
 } as const;
+
+export const ACENTO_SALA: Record<SalaId, number> = {
+  energia: COLORES.energia,
+  invernadero: COLORES.aire,
+  escudos: COLORES.escudo,
+  tanque: COLORES.tanque,
+  lobby: COLORES.lobby,
+  refugio: COLORES.refugio,
+};
 
 export const FUENTE_FAMILIA = 'Nunito, sans-serif';
 

@@ -31,7 +31,7 @@ describe('Barras del HUD', () => {
 });
 
 import { detectarCambioDiscreto, agruparCambios } from '../src/ui/hudFx';
-import { AGUA_BAJA_MULT_AIRE, DEBUG_VELOCIDADES, DRENAJE_BASE_POR_SEG, MULT_DRENAJE_POR_JORNADA, MULT_MODULO_DANADO } from '../src/game/balance';
+import { AGUA_BAJA_MULT_AIRE, DEBUG_VELOCIDADES, DRENAJE_BASE_POR_SEG, MULT_DRENAJE_POR_JORNADA, MULT_MODULO_DANADO } from '../src/core/game/balance';
 import { readFileSync } from 'node:fs';
 import { UI_CONFIG } from '../src/ui/uiConfig';
 
@@ -66,8 +66,8 @@ describe('Vista previa de costos', () => {
 
 import { vi } from 'vitest';
 import { marcadorEvento } from '../src/ui/hudFx';
-import { JORNADAS } from '../src/game/jornadas';
-import { DEMO_DURACION, DEMO_EVENTO_SEGUNDO, DURACION_JORNADA } from '../src/game/balance';
+import { JORNADAS } from '../src/core/game/jornadas';
+import { DEMO_DURACION, DEMO_EVENTO_SEGUNDO, DURACION_JORNADA } from '../src/core/game/balance';
 describe('Marcador del evento en el reloj', () => {
   it('lee tiempos y tipos de cada jornada y los valores propios de demo', () => {
     expect(marcadorEvento(JORNADAS[0], 'semana', DURACION_JORNADA)).toBeNull();
@@ -104,7 +104,7 @@ describe('Conteo del cierre', () => {
   });
 });
 
-import { COSTO_INTENTO_MINIJUEGO, EFECTOS_APAGON, EFECTOS_EVENTO_FLR, EFECTOS_EVENTO_TORMENTA_GRANDE, ELECCIONES, RECARGA_COMPLETA, REFUERZO_CONTROL_MISION } from '../src/game/balance';
+import { COSTO_INTENTO_MINIJUEGO, EFECTOS_APAGON, EFECTOS_EVENTO_FLR, EFECTOS_EVENTO_TORMENTA_GRANDE, ELECCIONES, RECARGA_COMPLETA, REFUERZO_CONTROL_MISION } from '../src/core/game/balance';
 describe('Cobertura de los orígenes reales de cambios discretos', () => {
   it('reconoce costos y refuerzos de todas las definiciones aplicadas por el juego', () => {
     const deltas = [

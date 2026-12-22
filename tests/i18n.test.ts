@@ -1,14 +1,14 @@
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
-import { JORNADAS, OPCIONES_POR_TIPO_ELECCION } from '../src/game/jornadas';
-import { ESTACIONES, SALAS } from '../src/game/map';
-import { resetAjustes, updateAjustes } from '../src/game/settings';
+import { JORNADAS, OPCIONES_POR_TIPO_ELECCION } from '../src/core/game/jornadas';
+import { ESTACIONES, SALAS } from '../src/core/world/map';
+import { resetAjustes, updateAjustes } from '../src/platform/settings';
 import {
   interpolarPlantilla,
   obtenerTextos,
   t,
   textos,
   type ClaveI18n,
-} from '../src/i18n';
+} from '../src/core/i18n';
 
 function recolectarHojas(
   obj: Record<string, unknown>,

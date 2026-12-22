@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { crearEntradaBitacora } from '../src/game/bitacora';
+import { crearEntradaBitacora } from '../src/core/game/bitacora';
 import {
   calcularRango,
   causaPrincipal,
   generarInformeFinal,
-} from '../src/game/informe';
-import { GameStateManager } from '../src/game/state';
+} from '../src/core/game/informe';
+import { GameStateManager } from '../src/core/game/state';
 
 describe('Rango, causa principal de evacuación e Informe Final', () => {
   it('calcula el rango exacto para 5, 4, 3, 2, 1 y 0 jornadas completas', () => {

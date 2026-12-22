@@ -2,16 +2,17 @@
 
 import Phaser from 'phaser';
 import { EVENTO_PREVIEW_COSTO } from '../ui/hudFx';
-import type { MapaDeltasRecursos } from '../game/missions';
+import type { MapaDeltasRecursos } from '../core/game/missions';
 import { GAME_HEIGHT, GAME_WIDTH, HUD_H, SCENE_KEYS } from '../config';
-import type { OpcionEleccion, TipoEleccion } from '../game/jornadas';
+import type { OpcionEleccion, TipoEleccion } from '../core/game/jornadas';
 import {
   formatearSignoValor,
   obtenerOpcionesPorTipoEleccion,
-} from '../game/missions';
-import { getAjustes } from '../game/settings';
-import { gameState, type RecursoNombre } from '../game/state';
-import { t } from '../i18n';
+} from '../core/game/missions';
+import { getAjustes } from '../platform/settings';
+import { gameState } from '../platform/session';
+import type { RecursoNombre } from '../core/game/state';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco, type ItemFoco } from '../ui/focus';
 import { dibujarIconoRecurso } from '../ui/icons';
 import { desregistrarObjetivoUI, registrarObjetivoUI } from '../ui/targets';
@@ -228,7 +229,7 @@ export class ChoiceScene extends Phaser.Scene {
       );
       fondo.lineStyle(
         hover ? 3 : 2,
-        hover ? opcion.colorAcento : COLORES.bordePanel,
+        hover ? COLORES[opcion.acento] : COLORES.bordePanel,
         1,
       );
       fondo.strokeRoundedRect(
@@ -248,7 +249,7 @@ export class ChoiceScene extends Phaser.Scene {
       0,
       -alto / 2 + 34,
       32,
-      opcion.colorAcento,
+      COLORES[opcion.acento],
     );
 
     const titulo = this.add

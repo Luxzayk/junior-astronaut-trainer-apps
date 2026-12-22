@@ -6,7 +6,7 @@ import {
   resetAjustes,
   suscribirAjustes,
   updateAjustes,
-} from '../src/game/settings';
+} from '../src/platform/settings';
 
 function crearStorageMemoria(): Storage {
   const store = new Map<string, string>();

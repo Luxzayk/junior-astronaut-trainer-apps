@@ -5,13 +5,13 @@ import {
   MEDIDOR_SUBE_POR_SEG,
   VALVULAS_MEDIDOR_INICIAL,
   VALVULAS_MEDIDOR_MAX,
-} from '../src/game/balance';
+} from '../src/core/game/balance';
 import {
   generarNivel,
   pulsarValvula,
   resultado,
   tick,
-} from '../src/minigames/valvulas';
+} from '../src/core/minigames/valvulas';
 
 describe('Minijuego Válvulas (valvulas.ts)', () => {
   it('siempre tiene solución y nunca empieza resuelto ni en orden trivial', () => {

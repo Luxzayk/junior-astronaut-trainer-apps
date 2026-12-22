@@ -2,10 +2,10 @@
 
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH, SCENE_KEYS } from '../config';
-import { getAjustes, suscribirAjustes } from '../game/settings';
-import { gameState } from '../game/state';
-import { tutorialManager, type DefinicionPasoTutorial } from '../game/tutorial';
-import { t } from '../i18n';
+import { getAjustes, suscribirAjustes } from '../platform/settings';
+import { gameState, tutorialManager } from '../platform/session';
+import type { DefinicionPasoTutorial } from '../core/game/tutorial';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco, type ItemFoco } from '../ui/focus';
 import { obtenerObjetivoUI, type RectObjetivo } from '../ui/targets';
 import {

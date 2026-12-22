@@ -5,9 +5,9 @@ import { GAME_HEIGHT, GAME_WIDTH, SCENE_KEYS } from '../config';
 import {
   DATOS_CREDITOS,
   obtenerSeccionesCreditos,
-} from '../data/creditos';
-import { getAjustes } from '../game/settings';
-import { t } from '../i18n';
+} from '../core/data/creditos';
+import { getAjustes } from '../platform/settings';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco } from '../ui/focus';
 import {
   COLORES,

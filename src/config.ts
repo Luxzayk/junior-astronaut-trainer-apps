@@ -1,13 +1,9 @@
-// Constantes globales de pantalla, cuadrícula y modo debug
+// Adaptador del cliente Phaser para las dimensiones y las opciones de arranque.
+export { TILE, MAP_COLS, MAP_ROWS, MAP_OFFSET_Y, MAP_OFFSET_Y as HUD_H } from './core/world/grid';
+export { isDebugEnabled, isDemoEnabled, isPerfEnabled } from './platform/flags';
 
 export const GAME_WIDTH = 1280;
 export const GAME_HEIGHT = 720;
-export const TILE = 64;
-export const HUD_H = 80;
-
-export const MAP_COLS = 20;
-export const MAP_ROWS = 10;
-export const MAP_OFFSET_Y = HUD_H;
 
 export const SCENE_KEYS = {
   boot: 'BootScene',
@@ -27,34 +23,3 @@ export const SCENE_KEYS = {
   creditos: 'CreditosScene',
   informe: 'InformeScene',
 } as const;
-
-export const DEBUG_QUERY_PARAM = 'debug';
-export const DEBUG_QUERY_VALUE = '1';
-export const DEMO_QUERY_PARAM = 'demo';
-export const DEMO_QUERY_VALUE = '1';
-export const PERF_QUERY_PARAM = 'perf';
-export const PERF_QUERY_VALUE = '1';
-
-export function isDebugEnabled(): boolean {
-  if (typeof window === 'undefined') {
-    return false;
-  }
-  const params = new URLSearchParams(window.location.search);
-  return params.get(DEBUG_QUERY_PARAM) === DEBUG_QUERY_VALUE;
-}
-
-export function isDemoEnabled(): boolean {
-  if (typeof window === 'undefined') {
-    return false;
-  }
-  const params = new URLSearchParams(window.location.search);
-  return params.get(DEMO_QUERY_PARAM) === DEMO_QUERY_VALUE;
-}
-
-export function isPerfEnabled(): boolean {
-  if (!isDebugEnabled() || typeof window === 'undefined') {
-    return false;
-  }
-  const params = new URLSearchParams(window.location.search);
-  return params.get(PERF_QUERY_PARAM) === PERF_QUERY_VALUE;
-}

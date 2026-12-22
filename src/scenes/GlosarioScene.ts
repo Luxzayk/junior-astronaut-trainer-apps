@@ -2,9 +2,9 @@
 
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH, SCENE_KEYS } from '../config';
-import { TERMINOS_GLOSARIO } from '../game/glosario';
-import { getAjustes } from '../game/settings';
-import { t } from '../i18n';
+import { TERMINOS_GLOSARIO } from '../core/data/glosario';
+import { getAjustes } from '../platform/settings';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco } from '../ui/focus';
 import { dibujarIconoLobby } from '../ui/icons';
 import {

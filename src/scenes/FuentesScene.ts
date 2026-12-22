@@ -5,14 +5,14 @@ import { GAME_HEIGHT, GAME_WIDTH, SCENE_KEYS } from '../config';
 import {
   localEventosProvider,
   obtenerEtiquetaSelloEvento,
-} from '../data/eventosLoader';
+} from '../core/data/eventosLoader';
 import {
   obtenerFuentesActivas,
   obtenerReglaNivelOrientativa,
-} from '../data/fuentes';
-import { formatearVentanaSemana, SEMANAS } from '../game/semanas';
-import { getAjustes } from '../game/settings';
-import { t } from '../i18n';
+} from '../core/data/fuentes';
+import { formatearVentanaSemana, SEMANAS } from '../core/game/semanas';
+import { getAjustes } from '../platform/settings';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco } from '../ui/focus';
 import {
   dibujarIconoMisionActiva,

@@ -1,12 +1,12 @@
+import { crearTutorialCliente } from '../src/platform/session';
 import { afterEach, describe, expect, it } from 'vitest';
-import { DISTANCIA_TUTORIAL, DURACION_JORNADA } from '../src/game/balance';
-import { getAjustes, resetAjustes } from '../src/game/settings';
-import { GameStateManager } from '../src/game/state';
+import { DISTANCIA_TUTORIAL, DURACION_JORNADA } from '../src/core/game/balance';
+import { getAjustes, resetAjustes } from '../src/platform/settings';
+import { GameStateManager } from '../src/core/game/state';
 import {
   debeIniciarTutorial,
   PASOS_TUTORIAL,
-  TutorialManager,
-} from '../src/game/tutorial';
+} from '../src/core/game/tutorial';
 
 describe('Tutorial interactivo de 7 pasos en Jornada 1', () => {
   afterEach(() => {
@@ -30,7 +30,7 @@ describe('Tutorial interactivo de 7 pasos en Jornada 1', () => {
 
   it('recorre los 7 pasos en orden, pausa el reloj solo en pasos 1/6/7 y permanece en paso 5 ante salida o fallo', () => {
     const motor = new GameStateManager();
-    const mgr = new TutorialManager();
+    const mgr = crearTutorialCliente();
     const off = mgr.conectarMotor(motor, getAjustes());
 
     expect(PASOS_TUTORIAL.map((p) => p.id)).toEqual([
@@ -112,7 +112,7 @@ describe('Tutorial interactivo de 7 pasos en Jornada 1', () => {
 
   it('saltar tutorial desde cualquier paso lo marca como completado y persiste tutorialVisto', () => {
     const motor = new GameStateManager();
-    const mgr = new TutorialManager();
+    const mgr = crearTutorialCliente();
     const off = mgr.conectarMotor(motor, getAjustes());
 
     expect(mgr.obtenerPasoActual()?.id).toBe('objetivo');

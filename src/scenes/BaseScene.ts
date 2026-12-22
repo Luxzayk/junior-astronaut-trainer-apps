@@ -1,7 +1,7 @@
 // Escena principal del puesto lunar: mapa, colisiones, astronauta, estaciones, fuga urgente y entrada
 
 import Phaser from 'phaser';
-import { audioEngine } from '../audio/audio';
+import { audioEngine } from '../platform/audio/audio';
 import {
   GAME_HEIGHT,
   GAME_WIDTH,
@@ -24,7 +24,7 @@ import {
   RADIO_INTERACCION,
   RADIO_JUGADOR,
   VELOCIDAD_JUGADOR,
-} from '../game/balance';
+} from '../core/game/balance';
 import {
   dibujarDetallesBaseExterior,
   dibujarDetalleSalaProcedural,
@@ -33,7 +33,8 @@ import {
   TEXTURA_SUELO_LUNAR,
   TEXTURAS_ASTRONAUTA_CAMINATA,
 } from '../art/texturas';
-import { ControladorEfectosBase, evaluarEfectosActivos } from '../fx/efectos';
+import { ControladorEfectosBase } from '../fx/efectos';
+import { evaluarEfectosActivos } from '../core/game/efectos';
 import {
   ESTACIONES,
   isWalkable,
@@ -41,14 +42,12 @@ import {
   obtenerNombreSala,
   obtenerSalaEnTile,
   POSICION_INICIAL_TILE,
-  pxATile,
   resolverMovimientoConColision,
   SALAS,
   tileACentroPx,
   type DefinicionEstacion,
   type PuntoPx,
-  type TileCoord,
-} from '../game/map';
+} from '../core/world/map';
 import {
   contarMisionesJornada,
   obtenerEstadoMision,
@@ -56,15 +55,12 @@ import {
   obtenerMisionesDeJornada,
   obtenerSiguienteMisionPendiente,
   obtenerTextosMision,
-} from '../game/missions';
-import {
-  encontrarCamino,
-  encontrarTileCaminableMasCercano,
-} from '../game/pathfinding';
-import { getAjustes, suscribirAjustes, updateAjustes } from '../game/settings';
-import { gameState } from '../game/state';
-import { tutorialManager } from '../game/tutorial';
-import { t } from '../i18n';
+} from '../core/game/missions';
+import { entradaManual, pasoHacia, rutaHacia } from '../core/world/movement';
+import { estacionMasCercana } from '../core/world/interaction';
+import { getAjustes, suscribirAjustes, updateAjustes } from '../platform/settings';
+import { gameState, tutorialManager } from '../platform/session';
+import { t } from '../core/i18n';
 import {
   dibujarIconoEstacion,
   dibujarIconoMisionActiva,
@@ -76,6 +72,7 @@ import {
 } from '../ui/lobbyModal';
 import { desregistrarObjetivoUI, registrarObjetivoUI } from '../ui/targets';
 import {
+  ACENTO_SALA,
   COLORES,
   COLORES_HEX,
   escalarTamanoTexto,
@@ -278,7 +275,7 @@ export class BaseScene extends Phaser.Scene {
     }
 
     for (const sala of SALAS) {
-      g.lineStyle(MAPA_METRICAS.grosorBordeSala, sala.colorAcento, 1);
+      g.lineStyle(MAPA_METRICAS.grosorBordeSala, ACENTO_SALA[sala.id], 1);
       for (let fila = sala.filaInicio; fila <= sala.filaFin; fila++) {
         for (let col = sala.colInicio; col <= sala.colFin; col++) {
           const x = col * TILE;
@@ -335,7 +332,7 @@ export class BaseScene extends Phaser.Scene {
         tam,
         MAPA_METRICAS.estacionRadio,
       );
-      g.lineStyle(3, def.colorAcento, 1);
+      g.lineStyle(3, ACENTO_SALA[def.id], 1);
       g.strokeRoundedRect(
         -tam / 2,
         -tam / 2,
@@ -350,7 +347,7 @@ export class BaseScene extends Phaser.Scene {
         0,
         0,
         MAPA_METRICAS.estacionIconoTamano,
-        def.colorAcento,
+        ACENTO_SALA[def.id],
       );
 
       const indicadorMision = this.add.graphics();
@@ -1418,34 +1415,8 @@ export class BaseScene extends Phaser.Scene {
     if (!this.jugador) {
       return;
     }
-    const tilePulsado = pxATile(worldX, worldY);
-    let tileDestino: TileCoord | null = tilePulsado;
-
-    if (!isWalkable(tileDestino.col, tileDestino.fila)) {
-      tileDestino = encontrarTileCaminableMasCercano(worldX, worldY);
-    }
-    if (!tileDestino) {
-      return;
-    }
-
-    const tileOrigen = pxATile(this.jugador.x, this.jugador.y);
-    const caminoTiles = encontrarCamino(tileOrigen, tileDestino);
-    if (caminoTiles.length === 0) {
-      return;
-    }
-
-    const puntos = caminoTiles.map((tile) => tileACentroPx(tile.col, tile.fila));
-    if (
-      puntos.length > 1 &&
-      Phaser.Math.Distance.Between(
-        this.jugador.x,
-        this.jugador.y,
-        puntos[0].x,
-        puntos[0].y,
-      ) < 8
-    ) {
-      puntos.shift();
-    }
+    const puntos = rutaHacia(this.jugador, { x: worldX, y: worldY });
+    if (!puntos.length) return;
 
     this.rutaActual = puntos;
     this.indiceRuta = 0;
@@ -1472,17 +1443,15 @@ export class BaseScene extends Phaser.Scene {
       if (this.teclas.abajo.isDown || this.teclas.s.isDown) vy += 1;
     }
 
-    if (vx !== 0 || vy !== 0) {
-      if (this.rutaActual.length > 0) {
+    const manual = entradaManual(vx, vy, dtSeg);
+    if (manual) {
+      if (manual.cancelarRuta && this.rutaActual.length > 0) {
         this.rutaActual = [];
         this.indiceRuta = 0;
         this.marcadorDestino?.setVisible(false);
       }
 
-      const magnitud = Math.hypot(vx, vy);
-      const dx = (vx / magnitud) * VELOCIDAD_JUGADOR * dtSeg;
-      const dy = (vy / magnitud) * VELOCIDAD_JUGADOR * dtSeg;
-      this.moverJugadorConColision(dx, dy);
+      this.moverJugadorConColision(manual.dx, manual.dy);
       return;
     }
 
@@ -1501,21 +1470,10 @@ export class BaseScene extends Phaser.Scene {
     let pasoRestante = VELOCIDAD_JUGADOR * dtSeg;
 
     while (pasoRestante > 0 && this.indiceRuta < this.rutaActual.length) {
-      const objetivo = this.rutaActual[this.indiceRuta];
-      const dx = objetivo.x - this.jugador.x;
-      const dy = objetivo.y - this.jugador.y;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist <= pasoRestante || dist < 1) {
-        this.moverJugadorConColision(dx, dy);
-        pasoRestante -= dist;
-        this.indiceRuta += 1;
-      } else {
-        const movX = (dx / dist) * pasoRestante;
-        const movY = (dy / dist) * pasoRestante;
-        this.moverJugadorConColision(movX, movY);
-        pasoRestante = 0;
-      }
+      const paso = pasoHacia(this.jugador, this.rutaActual[this.indiceRuta], pasoRestante);
+      this.moverJugadorConColision(paso.dx, paso.dy);
+      pasoRestante = paso.restante;
+      if (paso.alcanzado) this.indiceRuta += 1;
     }
 
     if (this.indiceRuta >= this.rutaActual.length) {
@@ -1606,22 +1564,7 @@ export class BaseScene extends Phaser.Scene {
       return;
     }
 
-    let masCercana: EstacionVisual | null = null;
-    let mejorDist = RADIO_INTERACCION;
-
-    for (const est of this.estacionesVisuales) {
-      const d = Phaser.Math.Distance.Between(
-        this.jugador.x,
-        this.jugador.y,
-        est.centro.x,
-        est.centro.y,
-      );
-      if (d <= mejorDist) {
-        mejorDist = d;
-        masCercana = est;
-      }
-    }
-
+    const masCercana = estacionMasCercana(this.jugador, this.estacionesVisuales);
     if (masCercana !== this.estacionCercana) {
       if (this.estacionCercana) {
         this.detenerPulsoEstacion(this.estacionCercana);

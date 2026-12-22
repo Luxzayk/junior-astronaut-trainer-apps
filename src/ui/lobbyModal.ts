@@ -6,19 +6,19 @@ import {
   localEventosProvider,
   obtenerTextoFuenteCurado,
   obtenerTextoNinosCurado,
-} from '../data/eventosLoader';
+} from '../core/data/eventosLoader';
 import {
   filtrarEntradasPorJornada,
   type EntradaBitacora,
-} from '../game/bitacora';
+} from '../core/game/bitacora';
 import {
   obtenerTerminoGlosario,
   type IdTerminoGlosario,
-} from '../game/glosario';
-import { obtenerEventoDeJornada } from '../game/missions';
-import { getAjustes } from '../game/settings';
-import { gameState } from '../game/state';
-import { t } from '../i18n';
+} from '../core/data/glosario';
+import { obtenerEventoDeJornada } from '../core/game/missions';
+import { getAjustes } from '../platform/settings';
+import { gameState } from '../platform/session';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco, type ItemFoco } from './focus';
 import { dibujarIconoLobby } from './icons';
 import {

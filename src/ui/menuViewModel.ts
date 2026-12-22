@@ -1,7 +1,7 @@
-import { esFechaIsoValida, type EventoClimaCurado } from '../data/eventosLoader';
-import type { DefinicionSemana } from '../game/semanas';
-import type { Idioma } from '../game/settings';
-import { t } from '../i18n';
+import { esFechaIsoValida, type EventoClimaCurado } from '../core/data/eventosLoader';
+import type { DefinicionSemana } from '../core/game/semanas';
+import type { Idioma } from '../platform/settings';
+import { t } from '../core/i18n';
 
 export interface DatosMenuVM {
   esEjemplo: boolean;

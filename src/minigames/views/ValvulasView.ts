@@ -1,8 +1,8 @@
 // Vista del minijuego "Válvulas" adaptada a MinigameView
 
 import Phaser from 'phaser';
-import { getAjustes } from '../../game/settings';
-import { t } from '../../i18n';
+import { getAjustes } from '../../platform/settings';
+import { t } from '../../core/i18n';
 import {
   COLORES,
   COLORES_HEX,
@@ -12,7 +12,8 @@ import {
   MINIJUEGO_NODOS_METRICAS,
   TAMANOS_TEXTO,
 } from '../../ui/theme';
-import type { MinigameParams, MinigameResult, MinigameView } from '../types';
+import type { MinigameParams, MinigameResult } from '../../core/minigames/types';
+import type { MinigameView } from '../view';
 import {
   generarNivel,
   pulsarValvula,
@@ -21,7 +22,7 @@ import {
   type EstadoValvulas,
   type FormaValvula,
   type ValvulaItem,
-} from '../valvulas';
+} from '../../core/minigames/valvulas';
 
 interface NodoValvulaVisual {
   item: ValvulaItem;

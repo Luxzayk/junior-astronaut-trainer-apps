@@ -5,14 +5,14 @@ import {
   type NodoGananciaAudio,
   type NodoOsciladorAudio,
   type ParametroAudio,
-} from '../src/audio/audio';
+} from '../src/platform/audio/audio';
 import {
   calcularGananciaSuave,
   MAX_VOCES_SIMULTANEAS,
   MIN_ESPACIADO_ALERTA_MS,
   SONIDOS,
-} from '../src/audio/sonidos';
-import { GameStateManager } from '../src/game/state';
+} from '../src/platform/audio/sonidos';
+import { GameStateManager } from '../src/core/game/state';
 
 function crearParametroMock(inicial = 0): ParametroAudio {
   return {

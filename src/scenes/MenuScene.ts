@@ -1,13 +1,13 @@
 import Phaser from 'phaser';
 import { generarTexturaMenu, TEXTURA_MENU } from '../art/texturas';
-import { audioEngine } from '../audio/audio';
+import { audioEngine } from '../platform/audio/audio';
 import { SCENE_KEYS } from '../config';
-import { obtenerEventoMasRecienteSemana } from '../data/eventosLoader';
+import { obtenerEventoMasRecienteSemana } from '../core/data/eventosLoader';
 import { menuViewModel } from '../ui/menuViewModel';
-import { obtenerSemanaActiva } from '../game/semanas';
-import { getAjustes, updateAjustes, type Idioma } from '../game/settings';
-import { gameState } from '../game/state';
-import { t, type ClaveI18n } from '../i18n';
+import { obtenerSemanaPorId } from '../core/game/semanas';
+import { getAjustes, updateAjustes, type Idioma } from '../platform/settings';
+import { gameState } from '../platform/session';
+import { t, type ClaveI18n } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco, type ItemFoco } from '../ui/focus';
 import { MENU, menuLayout, vecinoMenu, ORDEN_FOCO_MENU, type RectMenu, type AccionMenu } from '../ui/menuLayout';
 import { dibujarMascotaLuni } from '../art/mascota';
@@ -92,7 +92,7 @@ export class MenuScene extends Phaser.Scene {
     dibujarMascotaLuni(panel, layout.mascota.x + layout.mascota.ancho / 2, layout.mascota.y + layout.mascota.alto / 2, 1, 'contenta');
     const irASemanas = (): void => { this.scene.start(SCENE_KEYS.semanas); };
     const iniciarDemo = (): void => {
-      gameState.iniciarDemo(obtenerSemanaActiva().id);
+      gameState.iniciarDemo(obtenerSemanaPorId(getAjustes().ultimaSemana).id);
       lanzarEscenasJuego(this.scene);
       this.scene.stop();
     };
@@ -116,7 +116,7 @@ export class MenuScene extends Phaser.Scene {
       updateAjustes({ sonido: !getAjustes().sonido });
       this.scene.restart();
     });
-    const semana = obtenerSemanaActiva();
+    const semana = obtenerSemanaPorId(getAjustes().ultimaSemana);
     const datos = menuViewModel(obtenerEventoMasRecienteSemana(semana.id), semana, ajustes.idioma);
     panel.fillStyle(COLORES.panelHud, MENU.alphaPanel);
     panel.fillRoundedRect(layout.tarjeta.x, layout.tarjeta.y, layout.tarjeta.ancho, layout.tarjeta.alto, MENU.radio);

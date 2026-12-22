@@ -2,7 +2,7 @@
 
 import Phaser from 'phaser';
 import { EVENTO_PREVIEW_COSTO } from '../ui/hudFx';
-import type { MapaDeltasRecursos } from '../game/missions';
+import type { MapaDeltasRecursos } from '../core/game/missions';
 import { GAME_HEIGHT, GAME_WIDTH, HUD_H, SCENE_KEYS } from '../config';
 import {
   localEventosProvider,
@@ -10,21 +10,22 @@ import {
   obtenerTextoFuenteCurado,
   obtenerTextoNinosCurado,
   type EventoClimaCurado,
-} from '../data/eventosLoader';
+} from '../core/data/eventosLoader';
 import {
   obtenerOpcionesEventoClima,
   type OpcionEventoClima,
   type TipoOpcionesClima,
-} from '../game/events';
+} from '../core/game/events';
 import {
   IDS_GLOSARIO_EVENTO_FLR,
   IDS_GLOSARIO_EVENTO_SEP,
   type IdTerminoGlosario,
-} from '../game/glosario';
-import { formatearSignoValor } from '../game/missions';
-import { getAjustes, type Idioma } from '../game/settings';
-import { gameState, type RecursoNombre } from '../game/state';
-import { t } from '../i18n';
+} from '../core/data/glosario';
+import { formatearSignoValor } from '../core/game/missions';
+import { getAjustes, type Idioma } from '../platform/settings';
+import { gameState } from '../platform/session';
+import type { RecursoNombre } from '../core/game/state';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco, type ItemFoco } from '../ui/focus';
 import {
   crearModalGlosario,
@@ -37,10 +38,8 @@ import {
   dibujarIconoMisionLista,
   dibujarIconoRecurso,
 } from '../ui/icons';
-import {
-  crearWidgetMascota,
-  estadoMascota,
-} from '../art/mascota';
+import { crearWidgetMascota } from '../art/mascota';
+import { estadoMascota } from '../core/game/mascota';
 import {
   COLORES,
   COLORES_HEX,

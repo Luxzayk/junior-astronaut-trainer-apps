@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ESCUDO_CONSUMO_BASE,
   ESCUDO_CONSUMO_POR_PANEL,
-} from '../src/game/balance';
+} from '../src/core/game/balance';
 import {
   alineados,
   calcularConsumoEnergia,
@@ -11,7 +11,7 @@ import {
   resultado,
   rotarPanel,
   tick,
-} from '../src/minigames/escudo';
+} from '../src/core/minigames/escudo';
 
 describe('Minijuego Escudo (escudo.ts)', () => {
   it('nunca empieza alineado y siempre tiene solución', () => {

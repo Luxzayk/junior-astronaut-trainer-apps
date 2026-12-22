@@ -3,9 +3,9 @@ import {
   FUENTES_DATOS,
   obtenerFuenteOsdrOpcional,
   obtenerFuentesActivas,
-} from '../src/data/fuentes';
-import { generarInformeFinal } from '../src/game/informe';
-import { GameStateManager } from '../src/game/state';
+} from '../src/core/data/fuentes';
+import { generarInformeFinal } from '../src/core/game/informe';
+import { GameStateManager } from '../src/core/game/state';
 
 describe('Soporte opcional para NASA OSDR', () => {
   it('omite OSDR por completo cuando osdr.json tiene verificado: false o campos vacíos', () => {

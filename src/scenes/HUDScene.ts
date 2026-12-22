@@ -2,32 +2,30 @@
 
 import Phaser from 'phaser';
 import { avanzarBarra, crearEstadoBarra, calcularPreview, marcadorEvento, type MarcadorEventoFx, RECURSOS_HUD, EVENTO_PREVIEW_COSTO, detectarCambioDiscreto, agruparCambios, type EstadoBarraFx, type ConfigBarraFx } from '../ui/hudFx';
-import type { MapaDeltasRecursos } from '../game/missions';
-import { JORNADAS } from '../game/jornadas';
+import type { MapaDeltasRecursos } from '../core/game/missions';
+import { JORNADAS } from '../core/game/jornadas';
 import { UI_CONFIG } from '../ui/uiConfig';
-import {
-  crearWidgetMascota,
-  estadoMascota,
-  type WidgetMascota,
-} from '../art/mascota';
-import { audioEngine } from '../audio/audio';
+import { crearWidgetMascota, type WidgetMascota } from '../art/mascota';
+import { estadoMascota } from '../core/game/mascota';
+import { audioEngine } from '../platform/audio/audio';
 import { GAME_WIDTH, HUD_H, SCENE_KEYS } from '../config';
-import { ControladorEfectosHUD, evaluarEfectosActivos } from '../fx/efectos';
+import { ControladorEfectosHUD } from '../fx/efectos';
+import { evaluarEfectosActivos } from '../core/game/efectos';
 import {
   MAX_JORNADAS,
   PERIODO_PULSO_LENTO_MS,
   UMBRAL_BAJO,
   UMBRAL_CRITICO,
-} from '../game/balance';
+} from '../core/game/balance';
 import {
   calcularFraccionRestante,
   formatearTiempoMMSS,
   obtenerTiempoRestante,
-} from '../game/clock';
-import { gameState, type ModoJuego, type RecursoNombre } from '../game/state';
-import { getAjustes, suscribirAjustes, updateAjustes } from '../game/settings';
-import { tutorialManager } from '../game/tutorial';
-import { t } from '../i18n';
+} from '../core/game/clock';
+import { gameState, tutorialManager } from '../platform/session';
+import type { ModoJuego, RecursoNombre } from '../core/game/state';
+import { getAjustes, suscribirAjustes, updateAjustes } from '../platform/settings';
+import { t } from '../core/i18n';
 import {
   dibujarIconoRecurso,
   dibujarIconoAire,

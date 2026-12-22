@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DATOS_CREDITOS,
   obtenerSeccionesCreditos,
-} from '../src/data/creditos';
+} from '../src/core/data/creditos';
 
 describe('Datos de Créditos y Licencias', () => {
   it('incluye el aviso obligatorio de independencia en español e inglés', () => {

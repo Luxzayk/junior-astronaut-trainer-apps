@@ -1,10 +1,11 @@
+import { secuencia } from '../core/random';
 // Generación de texturas procedurales al inicio y detalles de arte de la base lunar
 
 import type Phaser from 'phaser';
 import { MENU } from '../ui/menuLayout';
 import { GAME_HEIGHT, GAME_WIDTH, MAP_OFFSET_Y, TILE } from '../config';
-import { CRATERES_DECORATIVOS, SALAS, type SalaId } from '../game/map';
-import { getAjustes } from '../game/settings';
+import { CRATERES_DECORATIVOS, SALAS, type SalaId } from '../core/world/map';
+import { getAjustes } from '../platform/settings';
 import { COLORES, MAPA_METRICAS } from '../ui/theme';
 
 const COLOR_HIDROPONICO = 0x9c6bff;
@@ -81,11 +82,7 @@ function generarTexturaEstrellas(scene: Phaser.Scene): void {
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
 
   // Semilla fija determinista para estrellas suaves sin llamadas en update()
-  let semilla = 20260419;
-  const sig = (): number => {
-    semilla = (semilla * 1664525 + 1013904223) >>> 0;
-    return semilla / 0x100000000;
-  };
+  const sig = secuencia(20260419);
 
   for (let i = 0; i < 86; i++) {
     const sx = Math.round(sig() * ancho);
@@ -403,11 +400,7 @@ export function dibujarDetalleSalaProcedural(
 export const TEXTURA_MENU = 'menu_lunar_estatico';
 export interface EstrellaMenu { x: number; y: number; radio: number; brillo: number }
 export function generarEstrellas(semilla: number, cantidad: number): readonly EstrellaMenu[] {
-  let estado = semilla >>> 0;
-  const siguiente = (): number => {
-    estado = (Math.imul(1664525, estado) + 1013904223) >>> 0;
-    return estado / 4294967296;
-  };
+  const siguiente = secuencia(semilla);
   const a = MENU.arte;
   return Array.from({ length: Math.max(0, Math.floor(cantidad)) }, (_, i) => ({
     x: a.bordeEstrella + siguiente() * (MENU.ancho - a.bordeEstrella * 2),

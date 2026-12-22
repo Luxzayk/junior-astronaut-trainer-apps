@@ -1,0 +1,110 @@
+#app.mapa3d {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 55% 35%, #1a3255 0%, #0b142c 53%, #050a18 90%);
+  color: #f4f8ff;
+  font-family: Nunito, sans-serif;
+}
+.mapa3d canvas, .estrellas, .lunar { position:absolute; inset:0; }
+.estrellas { border-radius:50%; pointer-events:none; }
+.mapa3d canvas { cursor:crosshair; outline:none; }
+.mapa3d canvas:focus-visible { outline:2px solid #87ffe1; outline-offset:-3px; }
+.lunar {
+  --margen: clamp(16px, 2.7vw, 48px);
+  --verde: #92f8d8;
+  --borde: 1px solid #a9ccff38;
+  --panel: #0b1427ed;
+  background:linear-gradient(#050a1880,transparent 18%,transparent 80%,#050a18a6);
+  pointer-events:none;
+  font-size:clamp(14px, 1.1vw, 19px);
+  font-weight:700;
+}
+.lunar.grande { font-size:clamp(17.5px,1.375vw,24px); }
+.lunar svg { width:1.35em; height:1.35em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round; flex:none; }
+.lunar header, .lunar nav, .lunar .ubicacion, .lunar .zoom, .lunar .guia, .lunar .marca, .lunar output, .lunar aside { position:absolute; }
+.lunar :where(header,nav,.guia,.guia span,.ubicacion,.zoom,button,a) { display:flex; align-items:center; gap:0.65em; }
+.lunar :is(header,nav) { top:var(--margen); }
+.lunar :is(header,.ubicacion) { left:var(--margen); }
+.lunar :is(nav,.zoom) { right:var(--margen); }
+.lunar :is(.guia,.zoom,.ubicacion) { bottom:var(--margen); }
+.lunar .orbita { width:3.5em; height:3.5em; color:var(--verde); margin-right:0.3em; }
+.lunar h1 { font-size:2.1em; line-height:1.1; margin:0; letter-spacing:-0.04em; font-weight:800; }
+.lunar small { display:block; color:var(--verde); font-size:0.72em; text-transform:uppercase; letter-spacing:0.2em; font-weight:800; }
+.lunar button, .lunar a, .lunar .zoom, .lunar .guia {
+  background:var(--panel); border:var(--borde); border-radius:1em;
+  color:inherit; font:inherit; text-decoration:none; justify-content:center;
+}
+.lunar button, .lunar a { pointer-events:auto; cursor:pointer; padding:0 1.05em; min-height:44px; }
+.lunar .juego { color:#071626; background:var(--verde); border-color:transparent; font-weight:800; }
+.lunar button:hover { background:#223455; }
+.lunar a:hover { background:#c4fff1; }
+.lunar :focus-visible { outline:3px solid #ffd54f; outline-offset:3px; }
+.lunar .zoom { gap:0; padding:2px; }
+.lunar .zoom button { padding:0; width:44px; background:transparent; border:0; }
+.lunar .zoom button:hover { color:var(--verde); }
+.lunar .zoom button:disabled { opacity:0.36; cursor:default; }
+.lunar .ubicacion { min-height:48px; gap:0.8em; text-shadow:0 2px 5px #020617; }
+.lunar .ubicacion svg { color:var(--verde); width:1.8em; height:1.8em; }
+.lunar .ubicacion strong { display:block; font-weight:800; font-size:1.15em; }
+.lunar code { color:#b2c4e1; font:600 0.8em monospace; letter-spacing:0.06em; white-space:pre; }
+.lunar .guia { left:50%; transform:translateX(-50%); min-height:48px; padding:0 1.3em; white-space:nowrap; color:#dbe5fa; }
+.lunar .guia .teclas { padding-right:1.2em; margin-right:0.45em; border-right:var(--borde); }
+.lunar .guia .teclas span { gap:0.25em; }
+.lunar kbd { text-align:center; padding:0.22em; width:1.32em; font:800 0.82em Nunito,sans-serif; border:var(--borde); border-bottom-width:2px; background:#283550; border-radius:5px; }
+.lunar .guia .dedo { display:none; }
+.lunar .marca {
+  transform:translate(-50%,-100%); border:1px solid color-mix(in srgb,var(--acento) 50%,#15243f);
+  font-weight:800; font-size:1em; padding:0.42em 0.78em; min-height:0; gap:0.45em;
+  white-space:nowrap; box-shadow:0 3px 10px #01061e66; border-radius:0.75em;
+}
+.lunar .marca::after {
+  content:""; position:absolute; top:100%; left:50%; width:2px; height:var(--linea,14px);
+  background:linear-gradient(var(--acento),#fff9); pointer-events:none;
+}
+.lunar .marca svg { color:var(--acento); }
+.lunar .marca:is(:hover,.activa) { background:var(--acento); color:#0b1427; z-index:1; border-color:#fff8; }
+.lunar .marca:is(:hover,.activa) svg { color:inherit; }
+.lunar output { right:var(--margen); top:calc(var(--margen) + 54px); color:var(--verde); background:#081123df; padding:0.4em; font:13px monospace; }
+.lunar aside, .mapa3d .fallo { text-align:center; margin:auto; background:#0b1427; padding:1.4em; border-radius:12px; }
+.lunar aside { inset:40% 15% auto; z-index:3; }
+.mapa3d .fallo a { color:#92f8d8; }
+@media (pointer:coarse) {
+  .lunar .guia .teclas, .lunar .guia .raton { display:none; }
+  .lunar .guia .dedo { display:flex; }
+}
+@media (max-width:950px), (max-height:560px) {
+  .lunar { --margen:14px; }
+  .lunar .guia { display:none; }
+  .lunar .marca { font-size:0.86em; }
+  .lunar h1 { font-size:1.6em; }
+  .lunar .orbita { width:2.6em; height:2.6em; }
+  .lunar .ubicacion { padding:0 0.5em; background:var(--panel); border-radius:0.75em; }
+}
+@media (max-width:650px), (max-height:420px) {
+  .lunar .marca { min-width:34px; min-height:34px; padding:5px; border-radius:50%; }
+  .lunar .marca span, .lunar header .orbita, .lunar nav .idioma svg { display:none; }
+
+  .lunar nav { gap:5px; }
+  .lunar nav :is(button,a) { padding:0 0.65em; font-size:0.9em; }
+  .lunar .ubicacion { max-width:47%; }
+  .lunar .ubicacion strong { font-size:0.95em; }
+  .lunar small { font-size:0.62em; }
+}
+@media (max-width:440px) {
+  .lunar nav .juego { font-size:0; width:42px; border-radius:12px; }
+  .lunar nav .juego svg { width:19px; height:19px; }
+
+}
+
+.lunar .marca[hidden] { display:none; }
+
+.lunar header, .lunar nav, .lunar .zoom, .lunar .ubicacion { z-index: 2; }
+.lunar header { text-shadow:0 2px 8px #040819; }
+@media (max-width:650px) and (min-aspect-ratio:1/3) and (max-aspect-ratio:1/2) and (min-height:600px) {
+  .lunar .guia { display:flex; bottom:82px; }
+  .lunar .guia .teclas, .lunar .guia .raton { display:none; }
+  .lunar .guia .dedo { display:flex; }
+}
+@media (min-width:651px) and (max-width:1000px) and (min-height:421px) {
+  .lunar .marca { padding:0.4em; }
+}

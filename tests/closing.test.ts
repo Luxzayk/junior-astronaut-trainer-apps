@@ -25,12 +25,12 @@ import {
   SEGUNDO_EVENTO_TORMENTA_GRANDE,
   VENTANA_FUGA,
   VENTANA_FUGA_BONUS_INSPECCION,
-} from '../src/game/balance';
+} from '../src/core/game/balance';
 import {
   evaluarCierreJornada,
   obtenerMultiplicadorModuloDanado,
   obtenerRecursoDeEstacion,
-} from '../src/game/closing';
+} from '../src/core/game/closing';
 import {
   calcularEfectosRefugiarte,
   obtenerEventoJornada3,
@@ -40,11 +40,11 @@ import {
   obtenerTextoEventoParaNinos,
   obtenerTextoFuenteEvento,
   parsearEventosClimaSeguro,
-} from '../src/game/events';
-import { obtenerEstadoMision } from '../src/game/missions';
-import { resetAjustes } from '../src/game/settings';
-import { gameState } from '../src/game/state';
-import { t } from '../src/i18n';
+} from '../src/core/game/events';
+import { obtenerEstadoMision } from '../src/core/game/missions';
+import { resetAjustes } from '../src/platform/settings';
+import { gameState } from '../src/platform/session';
+import { t } from '../src/core/i18n';
 
 describe('Cierre de jornada, módulo dañado, eventos (Fuga, Clima, Apagón) y Demo', () => {
   beforeEach(() => {

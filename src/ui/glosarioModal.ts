@@ -5,9 +5,9 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config';
 import {
   obtenerTerminoGlosario,
   type IdTerminoGlosario,
-} from '../game/glosario';
-import { getAjustes, type Idioma } from '../game/settings';
-import { t } from '../i18n';
+} from '../core/data/glosario';
+import { getAjustes, type Idioma } from '../platform/settings';
+import { t } from '../core/i18n';
 import { crearGestorFoco, type GestorFoco } from './focus';
 import { dibujarIconoLobby } from './icons';
 import {

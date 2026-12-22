@@ -1,7 +1,7 @@
 // Iconos vectoriales dibujados exclusivamente con Phaser Graphics
 
 import Phaser from 'phaser';
-import type { SalaId } from '../game/map';
+import type { SalaId } from '../core/world/map';
 import { COLORES } from './theme';
 
 export function dibujarIconoAire(
@@ -285,4 +285,3 @@ export function dibujarIconoSonido(
     g.lineBetween(cx + s * 0.96, cy - s * 0.42, cx + s * 0.34, cy + s * 0.42);
   }
 }
-
