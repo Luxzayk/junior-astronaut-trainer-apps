@@ -5,7 +5,7 @@ import {
   Matrix4, Mesh, MeshBasicMaterial, OrthographicCamera, RingGeometry, Scene, Vector3, WebGLRenderer,
 } from 'three';
 import { t } from '../core/i18n';
-import { MAP_COLS, MAP_ROWS } from '../core/world/grid';
+import { MAP_COLS, MAP_ROWS, TILE } from '../core/world/grid';
 import { COLORES } from '../ui/theme';
 import { crearPanel, enlaceJuego, estrellas } from '../ui/map3d';
 import { crearBucle } from '../platform/frame';
@@ -13,11 +13,13 @@ import { isPerfEnabled } from '../platform/flags';
 import { entradaMapa } from '../platform/input3d';
 import { estaciones, Navegacion } from '../platform/navigation';
 import { crearPartida } from '../ui/game3d';
-import { getAjustes } from '../platform/settings';
+import { getAjustes, suscribirAjustes } from '../platform/settings';
 import { construirBase } from './base';
 import { colocarCamara, mundo, tocarSuelo, vista } from './camera';
 import { crearAstronauta } from './player';
 import { crearPlaneta } from './earth';
+import { crearEfectos } from './effects';
+import { crearAtmosfera } from '../ui/atmosphere';
 
 function liberar(escena: Scene) {
   const materiales = new Set<Material>(), geometrias = new Set<BufferGeometry>();
@@ -33,7 +35,7 @@ function liberar(escena: Scene) {
 }
 
 function iniciar(root: HTMLElement) {
-  getAjustes();
+  let reducido = getAjustes().movimientoReducido;
   const canvas = document.createElement('canvas');
   root.classList.add('mapa3d');
   const contexto = canvas.getContext('webgl2', { alpha: true, antialias: true });
@@ -62,12 +64,17 @@ function iniciar(root: HTMLElement) {
   puntos.frustumCulled = false;
   const meta = new Mesh(new RingGeometry(0.25, 0.32, 24), verde);
   meta.rotation.x = -Math.PI / 2;
-  escena.add(sol, new HemisphereLight(0xd5e3ff, 0x879cff, 1.28), construirBase(), astronauta.grupo, puntos, meta);
+  const cielo = new HemisphereLight(0xd5e3ff, 0x879cff, 1.28);
+  const base = construirBase();
+  const efectos = crearEfectos(base, astronauta, sol, cielo);
+  const baja = suscribirAjustes(a => { reducido = a.movimientoReducido; });
+  escena.add(sol, cielo, base, astronauta.grupo, puntos, meta);
 
   estrellas(root);
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-label', t('mapa3d.mapa'));
   root.append(canvas);
+  const atmosfera = crearAtmosfera(root);
   const mostrarPerf = isPerfEnabled();
   function traducir() {
     panel.contenedor.remove();
@@ -145,7 +152,7 @@ function iniciar(root: HTMLElement) {
     // En formato vertical el eje X de la cuadrícula apunta hacia abajo.
     const { dx, dy } = !activo ? { dx: 0, dy: 0 } :
       vertical ? nav.avanzar(dt, y, -x) : nav.avanzar(dt, x, y);
-    partida?.actualizar(dt);
+    const estado = partida?.actualizar(dt);
     const bloquear = !!partida && !partida.puedeMover();
     if (panel.contenedor.inert !== bloquear) panel.contenedor.inert = bloquear;
     if (canvas.inert !== bloquear) canvas.inert = bloquear;
@@ -167,14 +174,25 @@ function iniciar(root: HTMLElement) {
       puntos.instanceMatrix.needsUpdate = true;
       sucio = true;
     }
-    if (!sucio && !mostrarPerf) return;
     const cercana = nav.cercana;
     const distancia = cercana ? Math.hypot(nav.posicion.x - cercana.centro.x,
       nav.posicion.y - cercana.centro.y) : Infinity;
     const altura = Math.max(0, Math.min(0.18, (40 - distancia) / 80));
     astronauta.grupo.position.copy(mundo(nav.posicion, altura));
+    const fx = efectos.actualizar(dt, Math.hypot(dx, dy) / TILE, estado, cercana?.id, reducido,
+      bloquear && (!!estado || !!root.querySelector('dialog[open]')));
+    if (!sucio && !mostrarPerf && !fx.dibujar) return;
+    atmosfera(fx);
     panel.actualizar();
+    // Desplazamiento solo durante el dibujo. El rayo de entrada conserva
+    // siempre el encuadre estable, incluso con el escudo crítico.
+    const desplazamiento = fx.sacudida * (camara.right - camara.left) * 0.0028;
+    if (desplazamiento) camara.translateX(desplazamiento);
     render.render(escena, camara);
+    if (desplazamiento) {
+      camara.translateX(-desplazamiento);
+      camara.updateMatrixWorld();
+    }
     sucio = false;
     if (mostrarPerf) {
       const tiempo = (performance.now() - inicio) / 1000;
@@ -182,7 +200,7 @@ function iniciar(root: HTMLElement) {
       if (tiempo >= 0.5) {
         const info = render.info.render;
         panel.perf.hidden = false;
-        panel.perf.textContent = Math.round(cuadros / tiempo) + ' FPS · ' + info.calls + ' DC · ' + info.triangles + ' △';
+        panel.perf.textContent = Math.round(cuadros / tiempo) + ' FPS · ' + info.calls + ' DC · ' + info.triangles + ' △ · ' + fx.cantidad + ' FX';
         inicio = performance.now();
         cuadros = 0;
       }
@@ -218,6 +236,7 @@ function iniciar(root: HTMLElement) {
       entrada.limpiar();
       nav.posicion = new Navegacion().posicion;
       nav.ruta = [];
+      efectos.reiniciar();
       astronauta.traje.rotation.y = 0.35;
       nivel = 0;
       redimensionar();
@@ -228,6 +247,7 @@ function iniciar(root: HTMLElement) {
   function destruir() {
     suspender();
     observador.disconnect();
+    baja();
     vida.abort();
     liberar(escena);
     render.dispose();

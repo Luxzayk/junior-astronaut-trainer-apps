@@ -59,6 +59,10 @@ export function instalarModulos(base: Group, poner: Poner) {
     }));
     malla.position.copy(cristal.position);
     malla.scale.copy(cristal.scale);
+    if (escudo) {
+      cristal.name = 'campo';
+      malla.name = 'reticula';
+    }
     base.add(malla);
     const punto = (a: number, b: number): Punto => [
       x + rx * Math.sin(a) * Math.cos(b), y + ry * Math.sin(b), z + rz * Math.cos(a) * Math.cos(b),
@@ -98,7 +102,7 @@ export function instalarModulos(base: Group, poner: Poner) {
     for (let j = 0; j < 4; j++) {
       const y = 0.42 + j * 0.26;
       cilindro(metal, x, y, z, 0.67, 0.13);
-      poner('foco', energia, x, y + 0.12, z, 0.58, 0.09, 0.58);
+      poner('foco', energia, x, y + 0.12, z, 0.58, 0.09, 0.58).name = 'bobina' + j;
     }
     poner('bisel', blanco, x, 1.44, z, 0.71, 0.25, 0.71);
     cilindro(tinta, x, 1.6, z, 0.42, 0.1);
@@ -114,7 +118,7 @@ export function instalarModulos(base: Group, poner: Poner) {
     cilindro(tinta, x, -0.02, z, 0.53, 1.04);
     poner('bisel', hielo, x, 0.62, z, 0.5, 0.36, 0.5);
     cilindro(escudos, x, 1.06, z, 0.27, 0.58);
-    poner('foco', escudos, x, 1.28, z, 0.39, 0.17, 0.39);
+    poner('foco', escudos, x, 1.28, z, 0.39, 0.17, 0.39).name = 'escudos';
     cilindro(tinta, x, 1.43, z, 0.43, 0.14);
     poner('tapa', escudos, x, 1.51, z, 0.32, 0.3, 0.32);
   }
@@ -180,7 +184,7 @@ export function instalarModulos(base: Group, poner: Poner) {
   for (const x of [-1.55, 1.55]) {
     caja(hielo, x, 0.54, -1.14, 0.82, 0.99, 0.44);
     caja(tinta, x, 0.75, -0.9, 0.75, 0.41, 0.12);
-    poner('luz', COLORES.aire, x, 0.77, -0.83, 0.56, 0.2, 0.026);
+    poner('luz', COLORES.aire, x, 0.77, -0.83, 0.56, 0.2, 0.026).name = 'lobby';
     caja(metal, x, 0.52, -0.83, 0.76, 0.11, 0.28);
     for (let i = 0; i < 3; i++) poner('luz', i ? blanco : COLORES.ok, x - 0.2 + i * 0.19, 0.59, -0.78, 0.1, 0.035, 0.075);
   }

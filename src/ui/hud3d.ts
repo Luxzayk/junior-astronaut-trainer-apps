@@ -82,7 +82,7 @@ export function crearHUD(root: HTMLElement, nav: Navegacion, sonido: boolean,
   function actualizar(s: Readonly<GameState>, duracion: number) {
     for (const { id, caja, cifra, medidor, relleno } of barras) {
       const valor = Math.round(s[id]);
-      const aviso = s[id] < UMBRAL_CRITICO ? 'critico' : s[id] < UMBRAL_BAJO ? 'bajo' : '';
+      const aviso = s[id] <= UMBRAL_CRITICO ? 'critico' : s[id] <= UMBRAL_BAJO ? 'bajo' : '';
       if (caja.dataset.nivel === aviso && medidor.getAttribute('aria-valuenow') === String(valor)) continue;
       caja.dataset.nivel = aviso;
       cifra.textContent = (aviso ? '! ' : '') + valor + '%';
@@ -156,6 +156,7 @@ export function crearHUD(root: HTMLElement, nav: Navegacion, sonido: boolean,
     mapa.querySelectorAll('.marca').forEach((btn, i) => {
       btn.classList.toggle('objetivo', activas.has(estaciones[i].id));
       btn.classList.toggle('urgente', !!urgente && estaciones[i].id === 'tanque');
+      btn.classList.toggle('averia', estaciones[i].id === s.moduloDanado);
     });
   }
   let temporizador: number | undefined;

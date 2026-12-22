@@ -226,7 +226,9 @@ export function crearPartida(root: HTMLElement, nav: Navegacion, signal: AbortSi
       if (enMenu) return;
       motor.tick(dt * DEBUG_VELOCIDADES[indiceVelocidad]);
       mini.actualizar(dt);
-      hud.actualizar(motor.getSnapshot(), motor.obtenerDuracionJornadaActual());
+      const estado = motor.getSnapshot();
+      hud.actualizar(estado, motor.obtenerDuracionJornadaActual());
+      return estado;
     },
   };
 }

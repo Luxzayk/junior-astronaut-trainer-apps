@@ -57,6 +57,9 @@ function piezas(base: Group) {
         malla.setColorAt(i, new Color(color));
       });
       malla.name = tipo;
+      if (tipo === 'luz' || tipo === 'foco') {
+        malla.userData.canales = lista.map(({ pieza }) => pieza.name);
+      }
       base.add(malla);
     }
   }
@@ -193,7 +196,7 @@ export function construirBase(semilla = 2026) {
         poner('bloque', acero, bx, h / 2 - 0.28, bz, 0.996, h + 0.52, 0.22, angulo);
         poner('bloque', claro, bx, h - 0.07, bz, 0.966, 0.17, 0.29, angulo);
         poner('bloque', oscuro, bx, h + 0.016, bz, 0.85, 0.012, 0.16, angulo);
-        poner('luz', acento, bx, h + 0.026, bz, 0.77, 0.012, 0.086, angulo);
+        poner('luz', acento, bx, h + 0.026, bz, 0.77, 0.012, 0.086, angulo).name = sala?.id ?? 'pasillo';
         poner('bloque', claro, bx + dx * 0.13, -0.16, bz + dz * 0.13, 0.17, 0.54, 0.08, angulo);
         poner('bloque', oscuro, bx + dx * 0.115, -0.16, bz + dz * 0.115, 0.83, 0.18, 0.035, angulo);
         poner('bloque', 0x242b45, bx + 0.14, -0.46, bz - 0.08, 1, 0.036, 0.62, angulo);
@@ -208,7 +211,7 @@ export function construirBase(semilla = 2026) {
     for (const x of [x0, x1]) for (const z of [z0, z1]) {
       poner('bloque', oscuro, x, 0.028, z, 0.36, 1, 0.36);
       poner('bloque', claro, x, 0.41, z, 0.39, 0.26, 0.39);
-      poner('luz', acento, x, 0.55, z, 0.26, 0.04, 0.26);
+      poner('luz', acento, x, 0.55, z, 0.26, 0.04, 0.26).name = sala.id;
     }
   }
 
@@ -219,10 +222,10 @@ export function construirBase(semilla = 2026) {
     poner('disco', oscuro, x, 0.06, z, 0.47, 0.115, 0.47);
     poner('disco', acento, x, 0.128, z, 0.39, 0.038, 0.39);
     poner('disco', oscuro, x, 0.152, z, 0.3, 0.02, 0.3);
-    poner('foco', acento, x, 0.165, z, 0.16, 0.02, 0.16);
+    poner('foco', acento, x, 0.165, z, 0.16, 0.02, 0.16).name = estacion.id;
     for (let i = 0; i < 8; i++) {
       const a = i * Math.PI / 4;
-      poner('luz', acento, x + 0.55 * Math.sin(a), 0.012, z + 0.55 * Math.cos(a), 0.26, 0.01, 0.05, a);
+      poner('luz', acento, x + 0.55 * Math.sin(a), 0.012, z + 0.55 * Math.cos(a), 0.26, 0.01, 0.05, a).name = estacion.id;
     }
   }
   instalarModulos(base, poner);
